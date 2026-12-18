@@ -1,1 +1,111 @@
-# golf-score-tracker
+# Golf score tracker
+
+A phone-friendly website for logging golf rounds and tracking your handicap index.
+
+- Pick a course from a searchable list and choose your tees
+- Score one hole per screen: score, putts, drive, bunker shots, penalty strokes and drops
+- Or use the basic scorecard view, or enter a total only
+- Adjusted gross score (net double bogey), score differentials and a World Handicap System index, with a trend chart
+- Per-round stats (putts, fairways, greens in regulation, scrambling) and averages over your last 5 rounds
+- Installs to the iPhone or Android Home Screen and keeps working with a weak signal on the course
+
+It is a plain static site: no build step, no server, no accounts.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | The whole app: HTML, CSS and JavaScript |
+| `courses.json` | The course list: par, stroke index, tees, rating and slope |
+| `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` | Home Screen name and icon |
+| `sw.js` | Service worker that keeps the app usable offline |
+
+## Where rounds are stored
+
+Each person's rounds are saved in **their own browser** (`localStorage`), on that device only. Nobody else can see them, and nothing is sent to a server.
+
+That means:
+
+- Rounds don't sync between devices.
+- Clearing the browser's website data deletes them. Safari may also clear data for a site that hasn't been opened for a few weeks; adding the app to the Home Screen and opening it regularly makes that much less likely.
+- Use **Backup → Download backup** (or **Copy backup**) now and then, and **Restore** to move rounds to a new phone or browser. Restoring adds rounds and skips any already there.
+
+A round in progress is also kept in the browser until you save it.
+
+## Adding or fixing a course
+
+Edit `courses.json`. Each course looks like this:
+
+```json
+{
+  "id": "watters-creek-traditions",
+  "name": "Watters Creek – Traditions",
+  "location": "Plano, TX · public",
+  "source": "Where the numbers came from",
+  "par": [4, 4, 3, 5, 4, 4, 5, 4, 3, 4, 3, 4, 4, 5, 4, 3, 4, 5],
+  "si":  [4, 18, 16, 12, 8, 2, 10, 6, 14, 15, 13, 17, 5, 7, 11, 9, 1, 3],
+  "tees": [
+    { "name": "Black", "rating": 74.4, "slope": 136,
+      "yards": [444, 351, 153, 516, 432, 406, 512, 426, 205, 380, 163, 376, 427, 549, 398, 215, 477, 585] },
+    { "name": "Blue", "rating": 72.4, "slope": 131 }
+  ]
+}
+```
+
+- `id` must be unique and should never change once people have played the course.
+- `par` and `si` (stroke index) are 18 numbers each. Leave them out and the course is "total score only".
+- A tee can override `par` or `si` with its own 18 numbers, for example women's tees with a different stroke index.
+- `yards` is optional per tee.
+
+**Check rating and slope against the printed scorecard.** The courses here were gathered from third-party websites that often disagree; each course's `source` says where its numbers came from.
+
+## Hosting
+
+Any static host works. Point it at the repository root, with **no build command**.
+
+### Netlify (free, works with a private repository)
+
+1. Sign in at netlify.com with GitHub.
+2. **Add new site → Import an existing project → GitHub**, and pick this repository.
+3. Leave the build command empty and set the publish directory to `/` (the root).
+4. Deploy. Every push to the chosen branch redeploys automatically.
+
+### Cloudflare Pages (free, works with a private repository)
+
+1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git**, and pick this repository.
+2. Framework preset: **None**. Build command: empty. Build output directory: `/`.
+
+### GitHub Pages
+
+Works on a public repository, or on a private one with a paid GitHub plan. The site itself is public either way.
+
+1. **Settings → Pages → Build and deployment → Deploy from a branch**.
+2. Choose the branch and `/ (root)`, then save.
+
+The site must be served over HTTPS for offline support and Home Screen install to work fully. All three hosts do this by default.
+
+## Add to the Home Screen
+
+- **iPhone:** open the site in Safari, tap **Share → Add to Home Screen**.
+- **Android:** open it in Chrome, tap **⋮ → Add to Home screen** (or **Install app**).
+
+## Testing locally
+
+Opening `index.html` straight from disk won't load `courses.json` (browsers block that). Serve the folder instead:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Handicap calculation
+
+- Score differential = (113 ÷ slope) × (adjusted gross score − course rating), rounded to one decimal.
+- Index = average of the lowest differentials among the most recent 20, per the WHS table (lowest 1 of 3 with −2.0, … lowest 8 of 20), capped at 54.0.
+- Adjusted gross score caps each hole at net double bogey (par + 2 + strokes received, from the current index and the hole's stroke index); with no index yet, par + 5.
+- 18-hole rounds only. The playing-conditions calculation (PCC) is not applied.
+
+## Possible next step
+
+Accounts and syncing across devices (for example with Supabase): rounds would move from the browser to each person's account. The app keeps all storage in a few functions (`loadLocal`, `saveLocal`, `addRound`, `delRound`) to make that change contained.
