@@ -378,14 +378,14 @@ $('mH').addEventListener('click',()=>{entry='holes';formUI();saveDraft()});
 $('mT').addEventListener('click',()=>{entry='total';formUI();saveDraft()});
 
 /* ---------- hole by hole ---------- */
-function courseHcp(){
-  if(curIdx==null||!play)return null;
-  return Math.round(curIdx*play.slope/113+(play.rating-sum(play.par)));
+function courseHcp(r=play){
+  if(curIdx==null||!r)return null;
+  return Math.round(curIdx*r.slope/113+(r.rating-sum(r.par)));
 }
-function maxOn(i){
-  const p=play.par[i],ch=courseHcp();
+function maxOn(i,r=play){
+  const p=r.par[i],ch=courseHcp(r);
   if(ch==null)return p+5;
-  const s=ch<=0?0:Math.floor(ch/18)+((play.si?play.si[i]:i+1)<=ch%18?1:0);
+  const s=ch<=0?0:Math.floor(ch/18)+((r.si?r.si[i]:i+1)<=ch%18?1:0);
   return p+2+s;
 }
 function cls(v,p){if(v==null)return'';const d=v-p;return d<=-1?'bd':d===1?'bg':d>=2?'db':''}
@@ -556,6 +556,37 @@ $('rsGo').addEventListener('click',()=>{
   if(add)$('rsT').value='';
 });
 render();
+
+/* ---------- rounds from the Apple Watch (iPhone app only) ---------- */
+const watch=native&&window.Capacitor?.Plugins?.WatchRounds;
+const watchSeen=new Set();
+async function pullWatch(){
+  let list;try{list=JSON.parse((await watch.pending()).rounds)}catch(e){return}
+  const have=new Set(rounds.map(r=>r.id));let add=0;const got=[];
+  list.sort((a,b)=>(a.created||0)-(b.created||0)).forEach(w=>{
+    if(watchSeen.has(w.id))return;
+    if(!have.has(w.id)){
+      if(!ok18(w.holes)||!ok18(w.pars))return;
+      const {si,...r}=w,p={par:w.pars,si:ok18(si)?si:null,rating:w.rating,slope:w.slope};
+      r.score=sum(r.holes.map((h,i)=>Math.min(h,maxOn(i,p))));
+      if(!okRound(r))return;
+      rounds.push(r);have.add(r.id);add++;render();
+    }
+    got.push(w.id);
+  });
+  if(!got.length)return;
+  saveLocal();
+  // The phone keeps its own copy until the round is known to be in storage here.
+  try{const s=new Set(JSON.parse(localStorage.getItem(LS)).map(r=>r.id));if(!got.every(id=>s.has(id)))return}catch(e){return}
+  got.forEach(id=>watchSeen.add(id));
+  if(add)toast(add===1?'Round added from your Apple Watch':add+' rounds added from your Apple Watch',false);
+  setTimeout(()=>watch.imported({ids:got}).catch(()=>{}),1500);
+}
+if(watch){
+  addEventListener('watchrounds',pullWatch);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullWatch()});
+  pullWatch();
+}
 }
 </script>
 </body>
