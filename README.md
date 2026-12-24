@@ -89,6 +89,45 @@ The site must be served over HTTPS for offline support and Home Screen install t
 - **iPhone:** open the site in Safari, tap **Share → Add to Home Screen**.
 - **Android:** open it in Chrome, tap **⋮ → Add to Home screen** (or **Install app**).
 
+## iPhone app (Capacitor)
+
+The same app, wrapped as a native iPhone app with [Capacitor](https://capacitorjs.com). The website stays at the repository root for GitHub Pages; `npm run build` copies it into `www/`, which Capacitor bundles into the app. The Xcode project is in `ios/`.
+
+What changes in the app:
+
+- The course list is fetched from the live website, so pushing a new `courses.json` updates the app too. With no signal it uses the copy bundled at build time.
+- **Download backup** opens the iPhone share sheet (save to Files, Notes, AirDrop, and so on).
+- Rounds are stored in the app's own storage, separate from Safari and from the Home Screen web app. Restore a backup inside the app to bring rounds over.
+
+### What you need
+
+- A Mac with Xcode (from the Mac App Store)
+- Node.js 24 or newer (Capacitor 9 requires it): https://nodejs.org
+- For your own iPhone only: a free Apple ID. For TestFlight or the App Store: the Apple Developer Program ($99/year)
+
+### Build and run
+
+```sh
+git clone https://github.com/cryptococktail/golf-score-tracker
+cd golf-score-tracker
+npm install          # required: the Xcode project links to packages in node_modules
+npm run ios          # copies the web files, syncs them into ios/, opens Xcode
+```
+
+In Xcode:
+
+1. Select the **App** target → **Signing & Capabilities** → choose your **Team** (your Apple ID).
+2. If Xcode says the bundle identifier is taken, change `io.github.cryptococktail.golf` to something unique, in Xcode and in `capacitor.config.json`.
+3. Plug in your iPhone (or pick a simulator) and press **Run**.
+
+With a free Apple ID, the app on your phone stops opening after 7 days; run it from Xcode again to reinstall.
+
+After changing `index.html` or `courses.json`, run `npm run sync` before building again.
+
+### TestFlight
+
+With the Apple Developer Program: in App Store Connect, create an app with the same bundle identifier. In Xcode, choose **Any iOS Device**, then **Product → Archive → Distribute App → App Store Connect**. The build appears in TestFlight after processing.
+
 ## Testing locally
 
 Opening `index.html` straight from disk won't load `courses.json` (browsers block that). Serve the folder instead:

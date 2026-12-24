@@ -1,0 +1,9 @@
+# GitHub Pages: serve only the website; skip the iPhone app project and tooling.
+exclude:
+  - ios
+  - scripts
+  - www
+  - node_modules
+  - package.json
+  - package-lock.json
+  - capacitor.config.json

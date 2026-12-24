@@ -520,7 +520,11 @@ $('f').addEventListener('submit',async e=>{
 
 loadDraft();formUI();try{if(JSON.parse(localStorage.getItem(DR)||'{}').fs)setFS(true)}catch(e){}
 mode='local';loadLocal();formUI();
-fetch('courses.json',{cache:'no-cache'}).then(x=>x.ok?x.json():Promise.reject(x.status)).then(j=>{
+// In the iPhone app, get the live course list from the website; fall back to the copy bundled in the app.
+const native=!!window.Capacitor?.isNativePlatform?.();
+const SITE='https://cryptococktail.github.io/golf-score-tracker/';
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(x=>x.ok?x.json():Promise.reject(x.status));
+(native?getJSON(SITE+'courses.json').catch(()=>getJSON('courses.json')):getJSON('courses.json')).then(j=>{
   courses=(Array.isArray(j.courses)?j.courses:[]).filter(c=>c&&c.id).map(c=>norm(String(c.id),c));
   if(sel){const c=courses.find(c=>c.id===sel.id);if(c)sel=c}
   if(!$('cl').hidden)listCourses();
@@ -531,7 +535,9 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 /* ---------- backup and restore ---------- */
 const clean=r=>{const o={...r};delete o.diff;delete o.idx;delete o.counts;return o};
 const backupText=()=>JSON.stringify({app:'golf-score-tracker',version:1,exported:new Date().toISOString(),rounds:rounds.map(clean)});
-$('bDl').addEventListener('click',()=>{
+$('bDl').addEventListener('click',async()=>{
+  const share=native&&window.Capacitor?.Plugins?.Share;
+  if(share){try{await share.share({title:'Golf rounds backup '+today(),text:backupText(),dialogTitle:'Save your backup'});return}catch(e){if(/cancel/i.test(e?.message||''))return}}
   const u=URL.createObjectURL(new Blob([backupText()],{type:'application/json'})),a=document.createElement('a');
   a.href=u;a.download='golf-rounds-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
 });

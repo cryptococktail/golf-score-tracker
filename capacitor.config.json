@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.cryptococktail.golf",
+  "appName": "Golf",
+  "webDir": "www",
+  "backgroundColor": "#0d4a2e",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0d4a2e"
+  }
+}
