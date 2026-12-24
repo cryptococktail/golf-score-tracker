@@ -6,33 +6,33 @@
       "name": "Watters Creek – Traditions",
       "par": [4, 4, 3, 5, 4, 4, 5, 4, 3, 4, 3, 4, 4, 5, 4, 3, 4, 5],
       "si": [4, 18, 16, 12, 8, 2, 10, 6, 14, 15, 13, 17, 5, 7, 11, 9, 1, 3],
-      "source": "GolfPass and Golfify scorecards via web search, 2026-12-18",
+      "source": "Par and stroke index: GolfPass and Golfify. Ratings and slopes: USGA Course Rating Database, 2026-12-24. Red (W) is the women's rating.",
       "tees": [
         {
           "name": "Black",
-          "rating": 74.4,
-          "slope": 136,
+          "rating": 73.8,
+          "slope": 137,
           "yards": [444, 351, 153, 516, 432, 406, 512, 426, 205, 380, 163, 376, 427, 549, 398, 215, 477, 585]
         },
         {
           "name": "Blue",
-          "rating": 72.4,
-          "slope": 131
+          "rating": 72,
+          "slope": 132
         },
         {
           "name": "White",
-          "rating": 70,
-          "slope": 126
+          "rating": 70.1,
+          "slope": 128
         },
         {
           "name": "Gold",
-          "rating": 67.7,
-          "slope": 115
+          "rating": 67.1,
+          "slope": 122
         },
         {
           "name": "Red (W)",
-          "rating": 64.8,
-          "slope": 111
+          "rating": 69.1,
+          "slope": 120
         }
       ]
     },
@@ -42,17 +42,31 @@
       "name": "Ridgeview Ranch Golf Club",
       "par": [4, 5, 4, 4, 3, 5, 3, 4, 4, 5, 4, 3, 4, 4, 4, 5, 3, 4],
       "si": [9, 3, 1, 13, 17, 5, 15, 11, 7, 6, 2, 12, 18, 14, 10, 8, 16, 4],
-      "source": "Golfify/GolfLink/Golf Score Keeper via web search, 2026-12-18. Ratings conflict between sources.",
+      "source": "Par, stroke index and yardages: TheGrint, GolfPass and Greenskeeper agree. Ratings and slopes: USGA Course Rating Database (men), 2026-12-24.",
       "tees": [
         {
           "name": "Copper",
-          "rating": 74.1,
-          "slope": 130
+          "rating": 74.5,
+          "slope": 138,
+          "yards": [399, 558, 467, 347, 149, 517, 161, 376, 439, 570, 482, 220, 332, 398, 438, 556, 193, 423]
         },
         {
           "name": "Blue",
-          "rating": 71,
-          "slope": 125
+          "rating": 72.2,
+          "slope": 132,
+          "yards": [366, 536, 436, 344, 125, 474, 136, 357, 418, 542, 438, 195, 306, 347, 414, 529, 174, 392]
+        },
+        {
+          "name": "White",
+          "rating": 70.6,
+          "slope": 129,
+          "yards": [343, 513, 401, 322, 115, 453, 118, 333, 413, 514, 391, 173, 295, 334, 394, 496, 172, 355]
+        },
+        {
+          "name": "Silver",
+          "rating": 66.8,
+          "slope": 116,
+          "yards": [309, 491, 353, 273, 98, 395, 100, 288, 309, 449, 357, 116, 282, 323, 327, 478, 76, 311]
         }
       ]
     },
@@ -60,25 +74,54 @@
       "id": "pecan-hollow",
       "location": "Plano, TX · public",
       "name": "Pecan Hollow Golf Course",
-      "source": "TheGrint via web search, 2026-12-18. Hole pars and stroke index not found reliably; ratings conflict with GolfLink.",
+      "source": "Par, stroke index and yardages: club scorecard (pecanhollowgc.com, June 2024). Ratings and slopes: USGA Course Rating Database, 2026-12-24. Red (W) uses the women's rating and the card's forward-tee stroke index.",
       "tees": [
         {
           "name": "Black",
           "rating": 75.4,
-          "slope": 141
+          "slope": 141,
+          "yards": [426, 434, 581, 417, 223, 498, 401, 185, 569, 370, 193, 400, 355, 221, 395, 483, 554, 447]
+        },
+        {
+          "name": "Blue",
+          "rating": 73.2,
+          "slope": 136,
+          "yards": [386, 418, 543, 387, 203, 479, 366, 169, 532, 350, 172, 370, 340, 199, 370, 454, 505, 429]
         },
         {
           "name": "Silver",
           "rating": 70.5,
-          "slope": 130
+          "slope": 130,
+          "yards": [368, 365, 518, 357, 182, 444, 330, 155, 490, 308, 172, 300, 321, 181, 346, 435, 466, 382]
+        },
+        {
+          "name": "Gold",
+          "rating": 67.1,
+          "slope": 112,
+          "yards": [326, 346, 475, 322, 159, 389, 288, 140, 422, 253, 140, 260, 288, 153, 312, 363, 409, 320]
+        },
+        {
+          "name": "Red",
+          "rating": 64.8,
+          "slope": 107,
+          "yards": [268, 328, 451, 263, 138, 326, 265, 101, 380, 218, 121, 229, 260, 134, 288, 352, 391, 306]
+        },
+        {
+          "name": "Red (W)",
+          "rating": 68.9,
+          "slope": 116,
+          "si": [11, 5, 1, 9, 15, 3, 13, 17, 7, 12, 16, 18, 10, 14, 6, 2, 8, 4],
+          "yards": [268, 328, 451, 263, 138, 326, 265, 101, 380, 218, 121, 229, 260, 134, 288, 352, 391, 306]
         }
-      ]
+      ],
+      "par": [4, 4, 5, 4, 3, 4, 4, 3, 5, 4, 3, 4, 4, 3, 4, 4, 5, 4],
+      "si": [9, 5, 7, 11, 13, 1, 15, 17, 3, 10, 16, 18, 14, 12, 6, 2, 8, 4]
     },
     {
       "id": "los-rios",
-      "location": "Plano, TX · semi-private",
+      "location": "Plano, TX · closed 2018, now a city park",
       "name": "The Club at Los Rios",
-      "source": "TeeOff via web search, 2026-12-18. Hole pars and stroke index not found reliably.",
+      "source": "Course closed in 2018 (Foretee; plano.gov/los-rios-park confirms it is now a park). Ratings: TeeOff via web search, 2026-12-18. Hole pars and stroke index left out: old scorecards disagree on hole order.",
       "tees": [
         {
           "name": "Championship",
@@ -103,22 +146,36 @@
       "name": "Gleneagles CC – Kings",
       "par": [4, 4, 4, 3, 5, 4, 3, 5, 4, 5, 3, 5, 4, 4, 3, 5, 3, 4],
       "si": [3, 7, 15, 17, 11, 5, 13, 1, 9, 8, 14, 2, 10, 6, 18, 4, 16, 12],
-      "source": "Offcourse/GolfPass (par, SI) and GolfLink (ratings) via web search, 2026-12-18. Ratings conflict between sources.",
+      "source": "Par: club website. Stroke index: GolfPass, 18Birdies and Hole19 agree. Yardages: club website and GolfPass agree. Ratings and slopes: USGA Course Rating Database (men), 2026-12-24. White yardages left out: sources disagree on hole 1.",
       "tees": [
         {
           "name": "Black",
-          "rating": 75.2,
-          "slope": 148
+          "rating": 74.7,
+          "slope": 143,
+          "yards": [461, 458, 416, 180, 576, 401, 203, 530, 370, 505, 233, 500, 331, 452, 232, 537, 191, 445]
         },
         {
           "name": "Blue",
-          "rating": 72.8,
-          "slope": 143
+          "rating": 72.2,
+          "slope": 140,
+          "yards": [416, 424, 379, 171, 507, 354, 183, 522, 356, 480, 210, 472, 317, 428, 153, 513, 173, 429]
         },
         {
           "name": "White",
-          "rating": 70.7,
-          "slope": 139
+          "rating": 69.8,
+          "slope": 135
+        },
+        {
+          "name": "Green",
+          "rating": 66.6,
+          "slope": 124,
+          "yards": [338, 332, 279, 96, 489, 278, 114, 447, 249, 409, 136, 397, 248, 306, 125, 410, 127, 371]
+        },
+        {
+          "name": "Red",
+          "rating": 63.8,
+          "slope": 120,
+          "yards": [316, 301, 219, 60, 437, 264, 71, 422, 225, 351, 126, 369, 234, 275, 100, 372, 95, 295]
         }
       ]
     },
@@ -127,23 +184,62 @@
       "location": "Plano, TX · private",
       "name": "Gleneagles CC – Queens",
       "par": [4, 3, 5, 3, 4, 4, 4, 5, 4, 5, 3, 4, 4, 4, 3, 5, 3, 4],
-      "si": [13, 17, 1, 15, 11, 9, 7, 3, 5, 4, 12, 8, 10, 14, 18, 2, 16, 6],
-      "source": "BlueGolf detailed scorecard via web search, 2026-12-18. Other sources differ on stroke index and ratings.",
+      "si": [13, 17, 1, 15, 11, 7, 9, 5, 3, 10, 18, 2, 8, 12, 16, 4, 14, 6],
+      "source": "Par: club website. Stroke index (men): GolfPass, Offcourse and Hole19 agree. Yardages: club website and GolfPass agree. Ratings and slopes: USGA Course Rating Database (men), 2026-12-24.",
       "tees": [
         {
           "name": "Black",
           "rating": 74.6,
-          "slope": 141
+          "slope": 141,
+          "yards": [393, 186, 571, 193, 464, 467, 427, 490, 411, 492, 155, 451, 414, 403, 215, 562, 190, 422]
         },
         {
           "name": "Blue",
           "rating": 71.7,
-          "slope": 136
+          "slope": 136,
+          "yards": [372, 176, 482, 165, 417, 416, 394, 440, 378, 451, 130, 400, 394, 385, 197, 523, 166, 398]
         },
         {
           "name": "White",
           "rating": 69.6,
+          "slope": 128,
+          "yards": [357, 137, 466, 127, 393, 394, 379, 400, 358, 436, 112, 382, 382, 371, 187, 515, 159, 379]
+        },
+        {
+          "name": "Green",
+          "rating": 66.3,
+          "slope": 125,
+          "yards": [312, 125, 446, 115, 341, 368, 336, 375, 318, 426, 112, 336, 340, 345, 140, 445, 90, 310]
+        }
+      ]
+    },
+    {
+      "id": "prestonwood-hills",
+      "location": "Plano, TX · private",
+      "name": "Prestonwood – The Hills",
+      "par": [4, 4, 5, 3, 4, 4, 5, 3, 4, 4, 5, 3, 5, 4, 3, 4, 4, 4],
+      "si": [7, 13, 17, 11, 3, 1, 15, 9, 5, 16, 6, 10, 8, 2, 12, 18, 4, 14],
+      "source": "Par and stroke index: GolfPass and 18Birdies agree. Ratings and slopes: USGA Course Rating Database (men), 2026-12-24. Yardages left out: the club website and GolfPass disagree.",
+      "tees": [
+        {
+          "name": "Gold",
+          "rating": 71.6,
+          "slope": 144
+        },
+        {
+          "name": "Blue",
+          "rating": 69.7,
+          "slope": 135
+        },
+        {
+          "name": "Green",
+          "rating": 67.9,
           "slope": 128
+        },
+        {
+          "name": "Red",
+          "rating": 66.3,
+          "slope": 114
         }
       ]
     }
