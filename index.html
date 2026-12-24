@@ -43,6 +43,7 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;backgro
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 label,.lab{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0}
 input:focus-visible,button:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
 button{font:inherit;font-weight:800;min-height:44px;border-radius:10px;border:0;cursor:pointer;color:var(--ink);background:var(--bg);border:1px solid var(--line)}
 #save{background:var(--btn);color:#fff;font-size:17px;border:0}
@@ -105,7 +106,7 @@ button{font:inherit;font-weight:800;min-height:44px;border-radius:10px;border:0;
 .filebtn{display:grid;place-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;font-weight:800;color:var(--ink);cursor:pointer}
 .filebtn input{position:absolute;opacity:0;width:1px;height:1px}
 .filebtn:focus-within{outline:3px solid var(--flag);outline-offset:2px}
-textarea{font:14px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;min-height:110px;margin-top:10px}
+textarea{font:16px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;min-height:110px;margin-top:10px}
 .agg{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:0 0 14px}
 .agg div{background:var(--card);border-radius:12px;padding:10px 12px}
 .agg b{display:block;font-size:22px;font-weight:800}.agg span{font-size:13px;color:var(--mute)}
