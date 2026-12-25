@@ -19,114 +19,134 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1510);--ink:light-dark(#10231a,#e6efe9);--mute:light-dark(#5b6d63,#9bb0a4);--line:light-dark(#dfe7e2,#1f3328);--fw:light-dark(#0d4a2e,#0f2e1f);--btn:light-dark(#0d4a2e,#1d7a4c);--fwi:#f2f7f4;--flag:#ffd21f;--card:light-dark(#f4f8f5,#12211a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
-.band{padding-block:clamp(20px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1000px;margin:0 auto}
-header{background:var(--fw);color:var(--fwi)}
-header.band{padding-top:calc(clamp(20px,4vw,48px) + env(safe-area-inset-top,0px))}
-h1{font-size:18px;font-weight:600;margin:0 0 12px;opacity:.85}
-h2{font-size:22px;margin:0 0 14px;font-weight:800}
-.top{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end}
-#hcp{font-size:clamp(64px,18vw,112px);font-weight:800;line-height:.95;letter-spacing:-.02em}
-#hcpl{font-size:15px;opacity:.8}
-.kpis{display:flex;flex-wrap:wrap;gap:6px 22px;padding-bottom:8px}
-.kpis b{display:block;font-size:22px;font-weight:800}
-.kpis span{font-size:13px;opacity:.75}
-#chg.up{color:#ffb3a7}#chg.down{color:var(--flag)}
-#chart{display:block;width:100%;height:clamp(170px,32vh,260px);margin-top:14px}
-#chart text{font:13px Archivo,sans-serif;fill:var(--fwi)}
-.empty{font-size:15px;opacity:.85;margin:6px 0 0}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--card);padding:16px;border-radius:14px}
-.w{grid-column:1/-1}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label,.lab{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
-input:focus-visible,button:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
-button{font:inherit;font-weight:800;min-height:44px;border-radius:10px;border:0;cursor:pointer;color:var(--ink);background:var(--bg);border:1px solid var(--line)}
-#save{background:var(--btn);color:#fff;font-size:17px;border:0}
-#save:disabled{opacity:.5}
-.ghost{background:none;color:var(--mute);font-weight:600}
+/* Each .scr is one full screen. They are sized to fit without scrolling; overflow is only a safety net for landscape. */
+.scr{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden auto;--sx:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px),calc(50vw - 320px))}
+.bar,.hero{background:var(--fw);color:var(--fwi);padding:env(safe-area-inset-top,0px) var(--sx) 0;flex:none}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding-top:calc(env(safe-area-inset-top,0px) + 4px);padding-bottom:4px}
+.bar h1{font-size:17px;font-weight:800;margin:0;white-space:nowrap}
+.bar button{background:none;border:0;color:inherit;font-weight:600;padding:0;justify-self:start}
+.bar button:last-child:not(:first-child){justify-self:end}
+.body{flex:1 0 auto;display:flex;flex-direction:column;gap:12px;padding:12px var(--sx) max(14px,env(safe-area-inset-bottom,0px))}
 .hint{font-size:13px;color:var(--mute);margin:0}
-#err{color:#c0392b;font-size:14px;margin:0}
-#err:empty{display:none}
-.pick{position:relative}
-.drop{position:absolute;left:0;right:0;top:100%;z-index:5;margin-top:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;max-height:300px;overflow:auto;box-shadow:0 8px 24px rgb(0 0 0/.18)}
-.drop button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 14px;font-weight:600}
-.drop button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.drop button.on,.drop button:hover{background:var(--card)}
-.drop p{margin:0;padding:12px 14px;color:var(--mute);font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button,.seg button{padding:0 14px;font-weight:600}
-.chips button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--btn);color:#fff;border-color:var(--btn)}
-.seg{display:flex;gap:8px}.seg button{flex:1}
-.play{background:var(--fw);color:var(--fwi);border-radius:14px;padding:14px;display:grid;gap:12px}
-.ph{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
-.ph b{font-size:24px;font-weight:800}.ph span{opacity:.85;font-size:15px}
-.pc{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center}
-.pc button{min-height:64px;font-size:34px;font-weight:600;background:rgb(255 255 255/.12);color:#fff;border:0;border-radius:14px}
-#hs{text-align:center;font-size:72px;font-weight:800;line-height:1}
-#hs.na{opacity:.4}
-.pn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pn button{background:rgb(255 255 255/.12);color:#fff;border:0}
-#parB{background:var(--flag);color:#10231a}
-#thru{margin:0;font-size:14px;opacity:.9;text-align:center}
-.fsbar{display:none;justify-content:space-between;align-items:center;gap:12px}
-.fsbar button{background:rgb(255 255 255/.12);color:#fff;border:0;padding:0 16px}
-.fsbar span{opacity:.85;font-size:14px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#fsB{background:rgb(255 255 255/.12);color:#fff;border:0}
-.play.fs{position:fixed;inset:0;z-index:20;border-radius:0;grid-template-rows:auto auto 1fr auto auto auto;overflow:auto;gap:10px;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.play.fs .fsbar{display:flex}
-.play:not(.fs) #stats{display:none}
-.play.fs .nine,.play.fs #fsB{display:none}
-.play.fs .ph{flex-direction:column;align-items:center;text-align:center;margin-top:12px}
-.play.fs .ph b{font-size:48px;line-height:1.05}.play.fs .ph span{font-size:18px}
-.play.fs .pc{grid-template-columns:96px minmax(0,1fr) 96px;align-self:center}
-.play.fs .pc button{min-height:80px;font-size:42px}
-.play.fs #hs{font-size:clamp(84px,24vw,120px)}
-.play.fs .ph{margin-top:4px}
-.play.fs .pn{grid-template-columns:repeat(2,minmax(0,1fr))}
-.play.fs #parB{grid-column:1/-1;order:-1;min-height:56px;font-size:18px}
-.play.fs .pn button{min-height:64px;font-size:19px}
-.play.fs #thru{font-size:16px}
-.st{display:grid;gap:6px}
-.st .r{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgb(255 255 255/.08);border-radius:10px;padding:4px 4px 4px 12px;min-height:52px}
-.st .r>span{font-weight:600}.st .r>span small{font-weight:400;opacity:.8;font-size:13px;margin-left:6px}
-.st .ctl{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:end}
-.st .ctl button{min-width:44px;background:rgb(255 255 255/.12);color:#fff;border:0;font-size:20px}
-.st .ctl b{min-width:2.2ch;text-align:center;font-size:20px}
-.st .fw button{font-size:14px;padding:0 9px;min-width:0}
-.st .fw button[aria-pressed=true],.st .on{background:var(--flag)!important;color:#10231a!important}
-.gir{background:var(--flag);color:#10231a;border-radius:6px;padding:0 6px;font-size:13px;font-weight:800;margin-left:6px}
-.bk{margin-top:32px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.row>*{flex:1 1 140px}
-.filebtn{display:grid;place-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;font-weight:800;color:var(--ink);cursor:pointer}
-.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
-.filebtn:focus-within{outline:3px solid var(--flag);outline-offset:2px}
-textarea{font:14px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;min-height:110px;margin-top:10px}
-.agg{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:0 0 14px}
-.agg div{background:var(--card);border-radius:12px;padding:10px 12px}
-.agg b{display:block;font-size:22px;font-weight:800}.agg span{font-size:13px;color:var(--mute)}
-.sl{margin:4px 0 0;color:var(--ink)}
-#warn{display:flex;gap:6px;align-items:start;background:light-dark(#fdecea,#3d1111);color:light-dark(#8a1c14,#ffd8d2);border:2px solid #e5483b;border-radius:14px;padding:10px 4px 10px 14px;font-size:15px;font-weight:600;line-height:1.35}
-#warn[hidden]{display:none}
-#wmsg{flex:1;padding-top:2px}
-#wx{background:none;border:0;color:inherit;font-size:26px;font-weight:400;min-width:44px;min-height:44px;line-height:1;padding:0;margin:-8px 0}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;height:48px;width:100%}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0}
+input:focus-visible,button:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+button{font:inherit;font-weight:800;min-height:44px;border-radius:10px;cursor:pointer;color:var(--ink);background:var(--bg);border:1px solid var(--line);touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}
+label,.lab{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.pri{background:var(--btn);color:#fff;font-size:17px;border:0;min-height:52px;border-radius:12px;width:100%}
+.sec{border:2px solid var(--btn);color:var(--ink);font-size:17px;min-height:52px;border-radius:12px;width:100%}
+/* welcome */
+.hero{position:relative;overflow:hidden;flex:1 0 auto;min-height:150px;display:flex;flex-direction:column;justify-content:center;isolation:isolate}
+.hero svg{position:absolute;inset:auto 0 0;width:100%;aspect-ratio:2;max-height:100%;z-index:-1}
+.hero h1{font-size:clamp(38px,12vw,56px);line-height:1;letter-spacing:-.02em;font-weight:800;margin:14px 0 6px}
+.hero p{margin:0 0 26px;font-size:17px;max-width:15em}
+#s-home .body{flex:none}
+#s-home h2{font-size:18px;font-weight:800;margin:0}
+#resume{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;text-align:left;background:var(--flag);color:#10231a;border:0;padding:8px 14px;border-radius:12px}
+#resume span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:14px;grid-column:1}
+#resume i{font-style:normal;grid-area:1/2/3/3}
+#cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:max(300px,46dvh);overflow:auto}
+#cl button{text-align:left;padding:7px 12px;min-height:60px;background:var(--card);line-height:1.2;font-size:15px;border-radius:12px}
+#cl small{display:block;font-weight:400;color:var(--mute);font-size:12px;margin-top:2px}
+#cl p{grid-column:1/-1;margin:0;color:var(--mute);font-size:14px}
+.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nav button{font-size:15px;font-weight:600;padding:0 4px}
+#s-home:not(.searching) #cl,.searching .sum{display:none}
+.find{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:12px}
+#cq{height:50px;border-width:2px;border-color:var(--btn);border-radius:12px;-webkit-appearance:none;appearance:none}
+#cqX{border:0;padding:0 4px;font-weight:600}
+/* while searching, the box moves to the top so results stay above the keyboard */
+.searching .hero{flex:none;min-height:0;padding-bottom:10px}
+.searching .hero>*,.searching .nav,.searching #resume,.searching h2{display:none}
+#s-home.searching .body{flex:1}
+.searching .find{grid-template-columns:minmax(0,1fr) auto}
+.searching #cl{max-height:none}
+.sum{display:grid;gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles div{background:var(--card);border-radius:12px;padding:10px 6px;text-align:center}
+.tiles b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.tiles span{font-size:12px;color:var(--mute)}
+#l3{list-style:none;margin:0;padding:0}
+#l3 li{display:grid;grid-template-columns:3ch minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0}
+#l3 li:last-child{border:0}
+#l3 b{font-size:24px;font-weight:800;line-height:1.2;text-align:right}
+#l3 span{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* scorecard */
+#f{flex:1 0 auto;display:flex;flex-direction:column}
+#cn{font-size:22px;line-height:1.15;margin:0;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:0 13px;font-weight:600;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--btn);color:#fff;border-color:var(--btn)}
+.nines{display:grid;gap:4px}
 .nine{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
-.nine button,.nine div{min-height:46px;padding:2px 0;border-radius:8px;border:0;display:grid;place-content:center;text-align:center;line-height:1.1;background:rgb(255 255 255/.08);color:#fff;font-size:16px}
-.nine small{font-size:13px;font-weight:400;opacity:.7}
-.nine .cur{outline:2px solid var(--flag);outline-offset:-2px}
-.nine .bd b{background:var(--flag);color:#10231a;border-radius:50%;padding:0 5px}
-.nine .bg b{box-shadow:0 0 0 1.5px #fff;border-radius:3px;padding:0 4px}
-.nine .db b{background:#fff;color:#10231a;border-radius:3px;padding:0 4px}
-.nine div{background:rgb(255 255 255/.18);font-weight:800}
-.cols{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:760px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
-ul{list-style:none;margin:0;padding:0}
-li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.sc{font-size:26px;font-weight:800;min-width:2.4ch;text-align:right}
+.nine button,.nine div{min-height:60px;padding:3px 0;border-radius:8px;border:0;display:grid;align-content:space-between;justify-items:center;line-height:1.1;background:var(--card);color:var(--ink);font-size:18px}
+.nine button:disabled{opacity:1}
+.nine small{font-size:11px;font-weight:400;color:var(--mute)}
+.nine b{min-height:21px;font-weight:800;padding:0 4px}
+.nine .cur{outline:2px solid var(--btn);outline-offset:-2px}
+.nine .bd b{background:var(--flag);color:#10231a;border-radius:50%;padding:0 6px}
+.nine .bg b{box-shadow:0 0 0 1.5px var(--mute);border-radius:3px}
+.nine .db b{background:var(--ink);color:var(--bg);border-radius:3px}
+.nine div{background:var(--line)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.w{grid-column:1/-1}
+#sumW b{font-size:26px;line-height:26px;color:var(--ink);font-weight:800}
+#sumW{align-content:start}#sumW small{font-size:13px}
+.end{margin-top:auto;display:grid;gap:8px}
+#err{color:light-dark(#b3261e,#ffb3a7);font-size:14px;font-weight:600;margin:0}
+#err:empty{display:none}
+/* one hole */
+#s-hole{background:var(--fw);color:#fff}
+#s-hole .body{gap:10px;justify-content:space-between;position:relative;padding-top:4px}
+#s-hole button{background:rgb(255 255 255/.12);color:#fff;border:0}
+#s-hole .bar button{background:none}
+#prog{font-size:14px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#s-hole .bar{grid-template-columns:auto minmax(0,1fr);text-align:right}
+.ph{text-align:center}
+.ph b{display:block;font-size:clamp(30px,5.6dvh,46px);line-height:1.1;font-weight:800}.ph span{font-size:17px;opacity:.85}
+.pc{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;align-items:center}
+#s-hole .pc button{min-height:clamp(64px,10dvh,84px);font-size:40px;font-weight:600;border-radius:14px}
+#hs{text-align:center;font-size:clamp(70px,13dvh,116px);font-weight:800;line-height:1}
+#hs.na{opacity:.4}
+#thru{margin:0;font-size:15px;opacity:.9;text-align:center;min-height:21px}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pn button{min-height:56px;font-size:18px}
+#s-hole #parB{background:var(--flag);color:#10231a;grid-column:1/-1;min-height:52px}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.st .r{background:rgb(255 255 255/.08);border-radius:10px;padding:4px;display:grid;gap:2px;text-align:center;font-size:14px;font-weight:600}
+.st .r.wide{grid-column:1/-1;grid-template-columns:auto auto;justify-content:space-between;align-items:center;padding-left:12px;font-size:16px}
+.st .ctl{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.st .ctl button{min-width:38px;font-size:20px;padding:0}
+.st .wide .ctl{gap:4px}.st .wide .ctl button{min-width:52px}
+.st .ctl b{min-width:1.6ch;text-align:center;font-size:20px;font-weight:800}
+.st .wide.fw .ctl button{font-size:14px;padding:0 9px;min-width:0}
+#s-hole .fw button[aria-pressed=true]{background:var(--flag);color:#10231a}
+.gir{background:var(--flag);color:#10231a;border-radius:6px;padding:0 6px;font-size:13px;font-weight:800;margin-left:6px}
+#warn{position:absolute;z-index:3;top:0;left:var(--sx);right:var(--sx);display:flex;gap:6px;align-items:start;background:#fdecea;color:#8a1c14;border:2px solid #e5483b;border-radius:14px;padding:10px 4px 10px 14px;font-size:15px;font-weight:600;line-height:1.35}
+#wmsg{flex:1;padding-top:2px}
+#s-hole #wx{background:none;color:inherit;font-size:26px;font-weight:400;min-width:44px;line-height:1;padding:0;margin:-8px 0}
+/* handicap, rounds, backup */
+#s-stats{background:var(--fw);color:var(--fwi)}
+#s-stats .hint{color:inherit;opacity:.8}
+#hcp{font-size:clamp(64px,13dvh,104px);font-weight:800;line-height:.95;letter-spacing:-.02em}
+#hcpl{font-size:15px;opacity:.8}
+.kpis{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px}
+.kpis b,.agg b{display:block;font-size:20px;font-weight:800;line-height:1.2}
+.kpis span,.agg span{font-size:12px;opacity:.8;display:block;line-height:1.2}
+#chg.up{color:#ffb3a7}#chg.down{color:var(--flag)}
+#chart{display:block;width:100%;flex:1 1 150px;height:150px;min-height:130px;max-height:320px}
+#chart text{font:13px Archivo,sans-serif;fill:var(--fwi)}
+.empty{font-size:16px;margin:0}
+.agg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.agg div{background:rgb(255 255 255/.08);border-radius:10px;padding:7px 10px}
+#s-rounds .body{flex:1 1 0;min-height:0;padding-bottom:0}
+#list{flex:1;min-height:0;overflow:auto;list-style:none;margin:0;padding:0 0 max(14px,env(safe-area-inset-bottom,0px))}
+li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.sc{font-size:26px;font-weight:800;min-width:2.2ch;text-align:right}
 .cn{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dt{font-size:13px;color:var(--mute)}
 .df{text-align:right;font-weight:600}.df small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
@@ -136,16 +156,88 @@ li details{grid-column:2/-1;font-size:13px;color:var(--mute)}
 li summary{cursor:pointer;min-height:28px}
 .mini{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));text-align:center;margin-top:4px}
 .mini span{padding:2px 0;color:var(--ink)}.mini .p{color:var(--mute)}.mini .t{font-weight:800}
-#store{font-size:13px;color:var(--mute);margin:14px 0 0}
-#toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:12px;display:none;align-items:center;gap:12px;font-size:15px;z-index:30;max-width:calc(100vw - 32px)}
+.sl{margin:4px 0 0;color:var(--ink)}
+#none{color:var(--mute);margin:0}
+#s-backup h2{font-size:19px;margin:8px 0 0}
+.filebtn{display:grid;place-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;font-weight:800;font-size:16px;color:var(--ink);cursor:pointer}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.filebtn:focus-within{outline:3px solid var(--flag);outline-offset:2px}
+textarea{font:16px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;height:130px;resize:none}
+#toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:12px;display:none;align-items:center;gap:12px;font-size:15px;z-index:30;width:max-content;max-width:calc(100vw - 32px)}
 #toast button{background:var(--flag);color:#10231a;padding:0 14px;border:0}
-#none{color:var(--mute)}
+dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:20px;width:min(340px,calc(100vw - 40px))}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+dialog p{margin:0 0 16px;font-size:17px}
+dialog div{display:grid;gap:8px}
+/* small phones */
+@media(max-height:700px){.body{gap:8px;padding-top:8px}.hero{min-height:110px}.hero p{margin-bottom:18px}#cl button{min-height:54px;padding:5px 10px;font-size:14px}.nine button,.nine div{min-height:54px}.pri,.sec{min-height:46px}#cn{font-size:20px}#s-hole .body{gap:7px}.pn button{min-height:50px}#s-hole #parB{min-height:46px}#s-hole .pc button{min-height:60px}}
+@media(max-height:600px){.sum{gap:6px}.tiles div{padding:6px}.tiles b{font-size:24px}#l3 li{padding:4px 0}.hero{min-height:92px}.hero h1{margin-top:8px;font-size:32px}.hero p{font-size:15px;margin-bottom:12px}#cl{gap:5px}#cl button{min-height:46px;font-size:13px}#cl small{display:none}.nine button,.nine div{min-height:46px;font-size:16px}#f .body{gap:6px}#f .hint{font-size:12px}input{height:42px}.ph b{display:inline;font-size:24px;margin-right:8px}#hs{font-size:58px}.pn button{min-height:44px}.agg div{padding:4px 8px}#chart{min-height:100px;flex-basis:100px}}
+@media(max-width:350px){.chips button{padding:0 9px;font-size:14px}.st .ctl button{min-width:32px}.nine small{font-size:10px}.st .wide.fw .ctl button{padding:0 6px;font-size:13px}}
+#cl small::first-letter{text-transform:uppercase}
+.body:has(#err:not(:empty)) #hint{display:none}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
-  <h1>Golf rounds</h1>
-  <div class="top">
+<section class="scr" id="s-home">
+  <div class="hero">
+    <svg viewBox="0 0 400 200" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0 150Q110 95 230 140T400 118V200H0Z" fill="#fff" fill-opacity=".07"/><path d="M0 182Q150 140 400 168V200H0Z" fill="#fff" fill-opacity=".09"/><path d="M330 158V70" stroke="#f2f7f4" stroke-width="3" stroke-linecap="round"/><path d="M330 70l36 12-36 13z" fill="#ffd21f"/><ellipse cx="330" cy="159" rx="13" ry="3" fill="#000" fill-opacity=".35"/><circle cx="296" cy="161" r="4.5" fill="#fff"/></svg>
+    <h1 id="hi">Welcome</h1>
+    <p>Where are you playing today?</p>
+  </div>
+  <div class="body">
+    <button type="button" id="resume" hidden><b>Resume your round</b><span id="resT"></span><i aria-hidden="true">›</i></button>
+    <div class="find"><input id="cq" type="search" placeholder="Search for a course" aria-label="Search for a course" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" id="cqX" hidden>Cancel</button></div>
+    <div id="cl"></div>
+    <div class="sum" id="sum">
+      <div class="tiles"><div><b id="hN">0</b><span>Rounds played</span></div><div><b id="hA">–</b><span>Average score</span></div><div><b id="hH">–</b><span>Handicap</span></div></div>
+      <h2 id="l3H">Last three rounds</h2>
+      <ol id="l3"></ol>
+      <p class="hint" id="hNote"></p>
+    </div>
+    <div class="nav"><button type="button" data-go="stats" id="navH">Handicap</button><button type="button" data-go="rounds" id="navR">Rounds</button><button type="button" data-go="backup">Backup</button></div>
+  </div>
+</section>
+
+<section class="scr" id="s-card" hidden>
+  <div class="bar"><button type="button" data-go="home">‹ Courses</button><h1>Scorecard</h1><button type="button" id="discard" hidden>Clear</button></div>
+  <form id="f" autocomplete="off"><div class="body">
+    <div><h2 id="cn"></h2><p id="teeInfo" class="hint"></p></div>
+    <div id="tees" class="chips" role="group" aria-label="Tees"></div>
+    <div id="manW" class="g2" hidden>
+      <label class="w">Course name<input id="course" placeholder="Course name"></label>
+      <label>Course rating<input id="rating" type="number" inputmode="decimal" step="0.1" min="55" max="80" placeholder="72.0"></label>
+      <label>Slope<input id="slope" type="number" inputmode="numeric" min="55" max="155" placeholder="113"></label>
+    </div>
+    <div class="nines" id="nines"><div class="nine" id="g0"></div><div class="nine" id="g1"></div></div>
+    <div class="g2">
+      <label>Date<input id="date" type="date" required></label>
+      <label id="scoreW">Total score<input id="score" type="number" inputmode="numeric" min="50" max="200" placeholder="e.g. 88"></label>
+      <div class="lab" id="sumW" hidden>Total so far<b id="sumB"></b><small id="sumT"></small></div>
+    </div>
+    <p class="hint" id="hint"></p>
+    <div class="end">
+      <p id="err" role="alert"></p>
+      <button type="button" class="sec" id="hbh">Score hole by hole</button>
+      <button id="save" class="pri" type="submit" disabled>Save round</button>
+    </div>
+  </div></form>
+</section>
+
+<section class="scr" id="s-hole" hidden>
+  <div class="bar"><button type="button" id="back">‹ Scorecard</button><span id="prog"></span></div>
+  <div class="body">
+    <div id="warn" role="alert" hidden><span id="wmsg"></span><button type="button" id="wx" aria-label="Dismiss message">×</button></div>
+    <div class="ph"><b id="hn">Hole 1</b><span id="hm"></span></div>
+    <div class="pc"><button type="button" id="minus" aria-label="One less">−</button><output id="hs" aria-live="polite">–</output><button type="button" id="plus" aria-label="One more">+</button></div>
+    <p id="thru"></p>
+    <div class="st" id="stats"></div>
+    <div class="pn"><button type="button" id="parB">Par</button><button type="button" id="prev">‹ Prev</button><button type="button" id="next">Next ›</button></div>
+  </div>
+</section>
+
+<section class="scr" id="s-stats" hidden>
+  <div class="bar"><button type="button" data-go="home">‹ Home</button><h1>Handicap</h1></div>
+  <div class="body">
     <div><div id="hcp">–</div><div id="hcpl">Handicap index</div></div>
     <div class="kpis">
       <div><b id="chg">–</b><span>Since last round</span></div>
@@ -153,66 +245,35 @@ li summary{cursor:pointer;min-height:28px}
       <div><b id="best">–</b><span>Best score</span></div>
       <div><b id="avg">–</b><span>Avg, last 5</span></div>
     </div>
-  </div>
-  <svg id="chart" role="img" aria-label="Handicap index trend"></svg>
-  <p class="empty" id="emp">Log 3 rounds and your handicap index appears here, with its trend.</p>
-</div></header>
-
-<main class="band"><div class="wrap cols">
-  <section>
-    <h2>Log a round</h2>
-    <form id="f" autocomplete="off">
-      <div class="w pick">
-        <label>Course<input id="cq" type="search" placeholder="Search courses" role="combobox" aria-controls="cl" aria-expanded="false" aria-autocomplete="list"></label>
-        <div id="cl" class="drop" role="listbox" hidden></div>
-      </div>
-      <div id="teeW" class="w lab" hidden>Tees<div id="tees" class="chips"></div><p id="teeInfo" class="hint"></p></div>
-      <div id="manW" class="w g2" hidden>
-        <label class="w">Course name<input id="course" placeholder="Course name"></label>
-        <label>Course rating<input id="rating" type="number" inputmode="decimal" step="0.1" min="55" max="80" placeholder="72.0"></label>
-        <label>Slope<input id="slope" type="number" inputmode="numeric" min="55" max="155" placeholder="113"></label>
-      </div>
-      <label id="dateW">Date<input id="date" type="date" required></label>
-      <label id="scoreW">Score<input id="score" type="number" inputmode="numeric" min="50" max="200" placeholder="88"></label>
-      <div id="modeW" class="w seg" hidden><button type="button" id="mH" aria-pressed="true">Hole by hole</button><button type="button" id="mT" aria-pressed="false">Total only</button></div>
-      <div id="holesW" class="w play" hidden>
-        <div class="fsbar"><button type="button" id="back">‹ Scorecard</button><span id="prog"></span></div>
-        <div class="ph"><b id="hn">Hole 1</b><span id="hm"></span></div>
-        <div class="pc"><button type="button" id="minus" aria-label="One less">−</button><output id="hs" aria-live="polite">–</output><button type="button" id="plus" aria-label="One more">+</button></div>
-        <div id="warn" role="alert" hidden><span id="wmsg"></span><button type="button" id="wx" aria-label="Dismiss message">×</button></div>
-        <div class="st" id="stats"></div>
-        <div class="pn"><button type="button" id="prev">‹ Prev</button><button type="button" id="parB">Par</button><button type="button" id="next">Next ›</button></div>
-        <p id="thru"></p>
-        <button type="button" id="fsB">Score full screen</button>
-        <div class="nine" id="g0"></div>
-        <div class="nine" id="g1"></div>
-      </div>
-      <p class="hint w" id="hint">Pick a course to load its scorecard, or choose “Other course” to type the rating and slope.</p>
-      <p id="err" class="w"></p>
-      <button id="save" class="w" type="submit" disabled>Save round</button>
-      <button id="discard" class="w ghost" type="button" hidden>Clear this scorecard</button>
-    </form>
-    <p id="store">Rounds are saved in this browser on this device.</p>
-  </section>
-  <section>
-    <h2>Rounds</h2>
-    <p class="hint" style="margin:-6px 0 6px">Highlighted differentials are the ones counting toward your index (best 8 of last 20).</p>
+    <svg id="chart" role="img" aria-label="Handicap index trend"></svg>
+    <p class="empty" id="emp">Log 3 rounds and your handicap index appears here, with its trend.</p>
     <div class="agg" id="agg" hidden></div>
-    <ul id="list"></ul>
+  </div>
+</section>
+
+<section class="scr" id="s-rounds" hidden>
+  <div class="bar"><button type="button" data-go="home">‹ Home</button><h1>Rounds</h1></div>
+  <div class="body">
+    <p class="hint" id="rHint">Highlighted differentials count toward your index (best 8 of last 20).</p>
     <p id="none">No rounds yet.</p>
-    <div class="bk">
-      <h2>Backup</h2>
-      <p class="hint">Your rounds are saved in this browser on this device only. Download or copy a backup now and then, and restore it on a new phone or browser.</p>
-      <div class="row"><button type="button" id="bDl">Download backup</button><button type="button" id="bCopy">Copy backup</button><button type="button" id="bRs" aria-expanded="false">Restore…</button></div>
-      <div id="rsW" hidden>
-        <textarea id="rsT" placeholder="Paste a backup here, or choose a backup file"></textarea>
-        <div class="row"><label class="filebtn">Choose file<input type="file" id="rsF" accept=".json,application/json,text/plain"></label><button type="button" id="rsGo">Restore</button></div>
-        <p id="rsMsg" class="hint" role="status"></p>
-      </div>
-    </div>
-  </section>
-</div></main>
+    <ul id="list"></ul>
+  </div>
+</section>
+
+<section class="scr" id="s-backup" hidden>
+  <div class="bar"><button type="button" data-go="home">‹ Home</button><h1>Backup</h1></div>
+  <div class="body">
+    <p class="hint">Your rounds are saved on this device only. Download or copy a backup now and then, and restore it on a new phone or browser.</p>
+    <div class="g2"><button type="button" id="bDl">Download backup</button><button type="button" id="bCopy">Copy backup</button></div>
+    <h2>Restore</h2>
+    <textarea id="rsT" aria-label="Backup to restore" placeholder="Paste a backup here, or choose a backup file"></textarea>
+    <div class="g2"><label class="filebtn">Choose file<input type="file" id="rsF" accept=".json,application/json,text/plain"></label><button type="button" id="rsGo">Restore</button></div>
+    <p id="rsMsg" class="hint" role="status"></p>
+  </div>
+</section>
+
 <div id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">Undo</button></div>
+<dialog id="dlg"><p id="dlgT"></p><div><button type="button" class="pri" id="dlgN"></button><button type="button" id="dlgY"></button></div></dialog>
 
 <script>
 {
@@ -227,7 +288,7 @@ const LS='golf-rounds-v1',DR='golf-draft-v1';
 let courseErr=false,rounds=[],courses=[],last=null,mode=null,curIdx=null;
 // form state
 const blank=()=>({p:null,f:null,pen:0,drop:0,sand:0});
-let stats=null,fs=false,sel=null,other=false,entry='holes',play=null,holes=null,cur=0,qi=-1;
+let stats=null,sel=null,other=false,play=null,holes=null,cur=0;
 
 // WHS: lowest differentials used and adjustment, by number of rounds
 const T={3:[1,-2],4:[1,-1],5:[1,0],6:[2,-1],7:[2,0],8:[2,0],9:[3,0],10:[3,0],11:[3,0],12:[4,0],13:[4,0],14:[4,0],15:[5,0],16:[5,0],17:[6,0],18:[6,0],19:[7,0]};
@@ -277,9 +338,9 @@ function render(){
   const pc=(a,b)=>b?Math.round(a/b*100)+'%':'–',tot=k=>ss.reduce((a,o)=>a+o[k],0);
   $('agg').hidden=!ss.length;
   if(ss.length){const pr=ss.filter(o=>o.pk===18);
-    $('agg').innerHTML=[[pr.length?(pr.reduce((a,o)=>a+o.putts,0)/pr.length).toFixed(1):'–','Putts / round'],[pc(tot('fir'),tot('fe')),'Fairways hit'],[pc(tot('gir'),tot('ge')),'Greens in reg.'],[pc(tot('scr'),tot('se')),'Scrambling'],[(tot('pen')/ss.length).toFixed(1),'Penalties / round']].map(([b,t])=>`<div><b>${esc(b)}</b><span>${t}</span></div>`).join('')+`<p class="hint" style="grid-column:1/-1">Last ${ss.length} round${ss.length>1?'s':''} scored hole by hole.</p>`}
-  draw();
-  if(play)renderPlay();
+    $('agg').innerHTML=[[pr.length?(pr.reduce((a,o)=>a+o.putts,0)/pr.length).toFixed(1):'–','Putts / round'],[pc(tot('fir'),tot('fe')),'Fairways hit'],[pc(tot('gir'),tot('ge')),'Greens in reg.'],[pc(tot('scr'),tot('se')),'Scrambling'],[(tot('pen')/ss.length).toFixed(1),'Penalties / round']].map(([b,t])=>`<div><b>${esc(b)}</b><span>${t}</span></div>`).join('')+`<div><b>${ss.length}</b><span>Hole-by-hole round${ss.length>1?'s':''} used</span></div>`}
+  $('rHint').hidden=!n;
+  refresh();
 }
 
 function draw(){
@@ -302,6 +363,47 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe($('chart'));
 
+/* ---------- screens ---------- */
+const SCR=['home','card','hole','stats','rounds','backup'];
+let scr='home',at='card';
+function show(n){
+  if(!SCR.includes(n)||(n==='card'&&!sel&&!other&&!play)||(n==='hole'&&!(play&&play.par)))n='home';
+  if(n!==scr)document.activeElement?.blur?.();
+  if(n!=='home')searching(false);
+  scr=n;if(n==='card'||n==='hole')at=n;
+  SCR.forEach(s=>{$('s-'+s).hidden=s!==n});
+  clearWarn();$('err').textContent='';refresh();saveDraft();
+}
+function go(n){show(n);if(location.hash.slice(1)!==scr)history.pushState(null,'','#'+scr)}
+function refresh(){({home:renderHome,card:formUI,hole:renderPlay,stats:draw})[scr]?.()}
+addEventListener('popstate',()=>show(location.hash.slice(1)||'home'));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+// iOS can leave the page shifted up after the keyboard closes.
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName))scrollTo(0,0)},50));
+let onYes=null;
+function ask(m,yes,no,f){onYes=f;$('dlgT').textContent=m;$('dlgY').textContent=yes;$('dlgN').textContent=no;$('dlg').showModal()}
+$('dlgN').addEventListener('click',()=>$('dlg').close());
+$('dlgY').addEventListener('click',()=>{$('dlg').close();onYes?.()});
+
+const byHole=()=>!!(play&&play.par&&holes&&holes.some(h=>h!=null));
+const started=()=>byHole()||(!!(play||other)&&$('score').value!=='');
+const nextHole=()=>holes[cur]==null?cur:holes.findIndex(h=>h==null);
+function renderHome(){
+  $('hi').textContent=rounds.length?'Welcome back':'Welcome';
+  const s=compute(),n=s.length;
+  $('hN').textContent=n;
+  $('hA').textContent=n?(sum(s.map(r=>r.score))/n).toFixed(1):'–';
+  $('hH').textContent=fx(curIdx);
+  $('l3').innerHTML=s.slice(-3).reverse().map(r=>`<li><b>${esc(r.score)}</b><span>${esc(r.course)}</span><span>${esc(pd(r.date).toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></li>`).join('');
+  $('l3H').hidden=!n;
+  $('hNote').textContent=!n?'Your scores will show here once you save a round.':curIdx==null?'Your handicap appears after 3 rounds.':'';
+  $('hNote').hidden=!$('hNote').textContent;
+  $('resume').hidden=!started();
+  if(started())$('resT').textContent=play?[play.name,play.tee,byHole()?holes.filter(h=>h!=null).length+' of 18 holes':'total '+$('score').value].join(' · '):$('course').value.trim()||'Other course';
+  listCourses();
+}
+$('resume').addEventListener('click',()=>go(at));
+
 /* ---------- courses ---------- */
 const ok18=a=>Array.isArray(a)&&a.length===18&&a.every(v=>Number.isFinite(+v)&&+v>0);
 function norm(id,d){
@@ -309,115 +411,107 @@ function norm(id,d){
   return {id,name:String(d.name||'Unnamed course'),location:String(d.location||''),par:ok18(d.par)?d.par.map(Number):null,si:ok18(d.si)?d.si.map(Number):null,tees};
 }
 function listCourses(){
-  const q=$('cq').value.trim().toLowerCase();
-  const m=courses.filter(c=>!q||(c.name+' '+c.location).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
-  const items=m.map(c=>`<button type="button" role="option" data-c="${esc(c.id)}">${esc(c.name)}<small>${esc([c.location,c.tees.length+' tee'+(c.tees.length===1?'':'s'),c.par?'':'total score only'].filter(Boolean).join(' · '))}</small></button>`);
+  const q=$('cq').value.trim(),lq=q.toLowerCase();
+  const m=courses.filter(c=>(c.name+' '+c.location).toLowerCase().includes(lq));
+  const items=m.sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<button type="button" data-c="${esc(c.id)}">${esc(c.name)}<small>${esc(c.location.split(' · ').slice(1).join(' · ')||c.location)}</small></button>`);
   if(!courses.length)items.push(courseErr?'<p>Couldn’t load the course list. Check your connection and try again.</p>':'<p>Loading courses…</p>');
-  else if(!m.length)items.push('<p>No course matches. Use Other course to type the rating and slope.</p>');
-  items.push('<button type="button" role="option" data-c="">Other course<small>Type the rating and slope yourself, total score only</small></button>');
-  $('cl').innerHTML=items.join('');qi=-1;
-  $('cl').hidden=false;$('cq').setAttribute('aria-expanded','true');
+  else if(!m.length)items.push('<p>No course on the list matches. You can add it yourself:</p>');
+  items.push(`<button type="button" data-c="">${q&&!m.length?esc(q):'Other course'}<small>Type rating and slope</small></button>`);
+  const h=items.join('');if($('cl').dataset.h!==h){$('cl').innerHTML=h;$('cl').dataset.h=h}
 }
-function closeList(){$('cl').hidden=true;$('cq').setAttribute('aria-expanded','false')}
-$('cq').addEventListener('focus',listCourses);
+$('cl').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const c=b.dataset.c?courses.find(c=>c.id===b.dataset.c):null;
+  if(started()&&(c?play&&play.courseId===c.id:other)){go('card');return}
+  const typed=!c&&b.textContent.startsWith('Other course')?'':$('cq').value.trim();
+  const start=()=>{startRound(c);if(!c)$('course').value=typed;go('card')};
+  if(started())ask(`You have an unfinished round${play?' at '+play.name:''}. Starting a new one clears it.`,'Clear it and start new','Keep my round',start);else start();
+});
+function searching(on){
+  $('s-home').classList.toggle('searching',on);$('cqX').hidden=!on;
+  if(!on){$('cq').value='';$('cq').blur()}
+}
+$('cq').addEventListener('focus',()=>searching(true));
 $('cq').addEventListener('input',listCourses);
 $('cq').addEventListener('keydown',e=>{
-  const b=[...$('cl').querySelectorAll('button')];if(!b.length)return;
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();qi=(qi+(e.key==='ArrowDown'?1:-1)+b.length)%b.length;b.forEach((x,i)=>x.classList.toggle('on',i===qi));b[qi].scrollIntoView({block:'nearest'})}
-  else if(e.key==='Enter'&&!$('cl').hidden){e.preventDefault();(b[qi>=0?qi:0]).click()}
-  else if(e.key==='Escape')closeList();
+  if(e.key==='Escape')$('cqX').click();
+  else if(e.key==='Enter'){const b=$('cl').querySelectorAll('button');if($('cq').value.trim()&&b.length===2)b[0].click();else $('cq').blur()}
 });
-$('cl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.c;closeList();if(id)pickCourse(courses.find(c=>c.id===id));else pickOther()});
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.pick'))closeList()});
-
-function pickCourse(c){
-  if(!c)return;
-  if(play&&holes.some(h=>h!=null)&&play.courseId!==c.id&&!confirmSwitch())return;
-  sel=c;other=false;play=null;holes=null;
-  $('cq').value=c.name;
-  $('tees').innerHTML=c.tees.map((t,i)=>`<button type="button" data-t="${i}" aria-pressed="false">${esc(t.name)}</button>`).join('');
-  if(c.tees.length===1)pickTee(0);else formUI();
+$('cqX').addEventListener('click',()=>{searching(false);listCourses()});
+function resetForm(){play=null;holes=null;stats=null;sel=null;other=false;cur=0;at='card';['score','course','rating','slope'].forEach(i=>$(i).value='');$('date').value=today()}
+function startRound(c){
+  resetForm();
+  if(c){sel=c;if(c.tees.length===1)pickTee(0)}else other=true;
 }
-function pickOther(){
-  if(play&&holes.some(h=>h!=null)&&!confirmSwitch())return;
-  sel=null;other=true;play=null;holes=null;entry='total';
-  $('cq').value='Other course';formUI();clearDraft();
-}
-let armed=0;
-function confirmSwitch(){if(Date.now()-armed<5000)return true;armed=Date.now();$('err').textContent='You have scores entered. Pick again within 5 seconds to switch courses and clear them.';return false}
-$('tees').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickTee(+b.dataset.t)});
+$('tees').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pickTee(+b.dataset.t);$('err').textContent='';formUI();saveDraft()}});
 function pickTee(i){
-  const t=sel.tees[i];if(!t)return;
-  const par=t.par||sel.par,si=t.si||sel.si;
-  const same=play&&play.courseId===sel.id&&play.tee===t.name;
-  play={courseId:sel.id,name:sel.name,tee:t.name,rating:t.rating,slope:t.slope,par,si,yards:t.yards};
+  const t=sel&&sel.tees[i];if(!t)return;
+  const same=play&&play.courseId===sel.id;   // changing tees keeps the scores already entered
+  play={courseId:sel.id,name:sel.name,tee:t.name,rating:t.rating,slope:t.slope,par:t.par||sel.par,si:t.si||sel.si,yards:t.yards};
   if(!same){holes=Array(18).fill(null);stats=Array.from({length:18},blank);cur=0}
-  entry=par?'holes':'total';
-  formUI();if(!same&&entry==='holes')setFS(true);else saveDraft();
 }
-
+const vis=(id,on)=>{$(id).hidden=!on;$(id).querySelectorAll('input').forEach(x=>x.disabled=!on)};
 function formUI(){
-  $('err').textContent='';
-  $('teeW').hidden=!sel;
-  [...$('tees').children].forEach(b=>b.setAttribute('aria-pressed',String(!!play&&sel&&sel.tees[+b.dataset.t].name===play.tee)));
-  $('teeInfo').textContent=play?`Rating ${play.rating} · Slope ${play.slope}`+(play.par?` · Par ${sum(play.par)}`:'')+(play.yards?` · ${sum(play.yards).toLocaleString()} yds`:''):(sel?'Choose your tees.':'');
-  $('manW').hidden=!other;
-  const canHoles=!!(play&&play.par);
-  $('modeW').hidden=!canHoles;
-  $('mH').setAttribute('aria-pressed',String(entry==='holes'));$('mT').setAttribute('aria-pressed',String(entry!=='holes'));
-  const hb=canHoles&&entry==='holes';
-  $('holesW').hidden=!hb;
-  if(!hb&&fs){fs=false;$('holesW').classList.remove('fs');document.body.style.overflow=''}
-  $('scoreW').hidden=!(other||(play&&!hb));
-  $('discard').hidden=!(hb&&holes&&holes.some(h=>h!=null));
-  $('hint').textContent=hb?'Tap a hole on the card to jump to it. Putts, drives, bunker shots, penalties and drops are logged in full screen. Scores are kept on this phone until you save, even if you close the page.':other?'Enter your adjusted gross score: no hole above double bogey plus your strokes on it.':play?'Enter your adjusted gross score: no hole above double bogey plus your strokes on it.':'Pick a course to load its scorecard, or choose “Other course” to type the rating and slope.';
+  const par=play?play.par:sel&&sel.par,yds=play&&play.yards,bh=byHole();
+  $('cn').textContent=other?'Other course':play?play.name:sel?sel.name:'';
+  $('teeInfo').textContent=play?`${play.tee} tees · Rating ${play.rating} · Slope ${play.slope}`+(yds?` · ${sum(yds).toLocaleString()} yds`:''):other?'Total score only. The rating and slope are printed on the scorecard.':'Choose your tees to start.';
+  $('tees').hidden=!sel;
+  $('tees').innerHTML=sel?sel.tees.map((t,i)=>`<button type="button" data-t="${i}" aria-pressed="${!!play&&t.name===play.tee}">${esc(t.name)}</button>`).join(''):'';
+  vis('manW',other);
+  $('nines').hidden=!par;
+  if(par)[0,1].forEach(n=>{
+    const ix=[...Array(9).keys()].map(j=>n*9+j),hs=holes||[];
+    $('g'+n).innerHTML=ix.map(i=>`<button type="button" data-h="${i}" ${play?'':'disabled'} class="${bh&&i===cur?'cur ':''}${cls(hs[i],par[i])}" aria-label="Hole ${i+1}, par ${par[i]}${hs[i]!=null?', score '+hs[i]:''}"><small>${i+1}</small><b>${hs[i]??''}</b><small>P${par[i]}</small></button>`).join('')+`<div><small>${n?'In':'Out'}</small><b>${ix.some(i=>hs[i]!=null)?sum(ix.map(i=>hs[i])):''}</b><small>${sum(ix.map(i=>par[i]))}</small></div>`;
+  });
+  vis('scoreW',!bh);$('score').disabled=bh||!(play||other);
+  $('sumW').hidden=!bh;
+  if(bh){const t=tally();$('sumB').textContent=t.g+' ('+t.tp+')';$('sumT').textContent=`${t.n} of 18 holes`+(t.adj!==t.g?` · ${t.adj} adjusted`:'')}
+  $('hint').textContent=bh?'Tap any hole to change it.':play||other?'For a total score, count no hole above double bogey plus your strokes on it.':'';
+  $('hbh').hidden=other||!par;$('hbh').disabled=!play;
+  $('hbh').textContent=!bh?'Score hole by hole':nextHole()<0?'Edit hole scores':'Continue at hole '+(nextHole()+1);
   $('save').disabled=!mode||!(other||play);
-  if(hb)renderPlay();
+  $('discard').hidden=!started();
 }
-$('mH').addEventListener('click',()=>{entry='holes';formUI();saveDraft()});
-$('mT').addEventListener('click',()=>{entry='total';formUI();saveDraft()});
+$('hbh').addEventListener('click',()=>{if(!play)return;const n=nextHole();if(n>=0)cur=n;go('hole')});
+$('nines').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b&&play){cur=+b.dataset.h;go('hole')}});
+$('score').addEventListener('input',()=>{$('discard').hidden=!started();saveDraft()});
 
 /* ---------- hole by hole ---------- */
-function courseHcp(){
-  if(curIdx==null||!play)return null;
-  return Math.round(curIdx*play.slope/113+(play.rating-sum(play.par)));
+function courseHcp(r=play){
+  if(curIdx==null||!r)return null;
+  return Math.round(curIdx*r.slope/113+(r.rating-sum(r.par)));
 }
-function maxOn(i){
-  const p=play.par[i],ch=courseHcp();
+function maxOn(i,r=play){
+  const p=r.par[i],ch=courseHcp(r);
   if(ch==null)return p+5;
-  const s=ch<=0?0:Math.floor(ch/18)+((play.si?play.si[i]:i+1)<=ch%18?1:0);
+  const s=ch<=0?0:Math.floor(ch/18)+((r.si?r.si[i]:i+1)<=ch%18?1:0);
   return p+2+s;
 }
 function cls(v,p){if(v==null)return'';const d=v-p;return d<=-1?'bd':d===1?'bg':d>=2?'db':''}
+function tally(){
+  const done=holes.map((h,i)=>[h,i]).filter(x=>x[0]!=null),g=sum(done.map(x=>x[0])),d=g-sum(done.map(x=>play.par[x[1]]));
+  return {n:done.length,g,tp:d===0?'E':d>0?'+'+d:String(d),adj:sum(holes.map((h,i)=>h==null?0:Math.min(h,maxOn(i))))};
+}
 function renderPlay(){
-  if(!play||!holes||$('holesW').hidden)return;
+  if(!play||!play.par||!holes||scr!=='hole')return;
   const p=play.par[cur],v=holes[cur];
   $('hn').textContent='Hole '+(cur+1);
   $('hm').textContent=['Par '+p,play.yards?play.yards[cur]+' yds':'',play.si?'SI '+play.si[cur]:''].filter(Boolean).join(' · ');
   $('hs').textContent=v??p;$('hs').classList.toggle('na',v==null);
   $('prog').textContent=play.name+' · '+play.tee;
   $('prev').disabled=cur===0;$('next').textContent=cur===17?'Finish':'Next ›';
-  const done=holes.map((h,i)=>[h,i]).filter(x=>x[0]!=null);
-  const g=sum(done.map(x=>x[0])),tp=g-sum(done.map(x=>play.par[x[1]]));
-  const adj=sum(holes.map((h,i)=>h==null?0:Math.min(h,maxOn(i))));
-  const pt=sum(stats.map(x=>x.p));
-  $('thru').textContent=done.length?`Gross ${g} · ${tp===0?'E':tp>0?'+'+tp:tp} to par · ${done.length} of 18`+(pt?` · ${pt} putts`:'')+(adj!==g?` · adjusted ${adj}`:'')+(v!=null&&v>maxOn(cur)?` · counts as ${maxOn(cur)} here`:''):`Max score for handicap on this hole: ${maxOn(cur)}`;
-  [0,1].forEach(n=>{
-    const a=holes.slice(n*9,n*9+9);
-    $('g'+n).innerHTML=a.map((h,j)=>{const i=n*9+j;return`<button type="button" data-h="${i}" class="${i===cur?'cur ':''}${cls(h,play.par[i])}" aria-label="Hole ${i+1}"><small>${i+1}</small><b>${h??'·'}</b></button>`}).join('')+`<div><small>${n?'In':'Out'}</small>${a.some(h=>h!=null)?sum(a):'–'}</div>`;
-  });
-  $('discard').hidden=!holes.some(h=>h!=null);
+  const t=tally();
+  $('thru').textContent=v!=null&&v>maxOn(cur)?`Counts as ${maxOn(cur)} for your handicap`:t.n?`Gross ${t.g} · ${t.tp} to par · ${t.n} of 18`:`Max score for handicap on this hole: ${maxOn(cur)}`;
   renderStats();
   if(warnC&&warnC())clearWarn();
-  if(errBad!=null&&holes[errBad]!=null&&holes[errBad]>=minScore(stats[errBad])){errBad=null;$('err').textContent=''}
 }
 const isGir=(sc,pt,par)=>sc!=null&&pt!=null&&sc-pt<=par-2;
 function renderStats(){
   const x=stats[cur],par=play.par[cur],sc=holes[cur];
-  const row=(k,l,sub='')=>`<div class="r"><span>${l}${sub}</span><div class="ctl"><button type="button" data-k="${k}" data-d="-1" aria-label="${l} one less">−</button><b>${k==='p'?(x.p??'–'):x[k]}</b><button type="button" data-k="${k}" data-d="1" aria-label="${l} one more">+</button></div></div>`;
-  $('stats').innerHTML=row('p','Putts',isGir(sc,x.p,par)?'<span class="gir">GIR</span>':'')+
-   (par>3?`<div class="r"><span>Drive</span><div class="ctl fw">${[['L','Left'],['H','Fairway'],['R','Right'],['S','Short']].map(([v,t])=>`<button type="button" data-f="${v}" aria-pressed="${x.f===v}">${t}</button>`).join('')}</div></div>`:'')+
-   row('sand','Bunker shots')+row('pen','Penalty strokes')+row('drop','Drops');
+  const row=(k,l,sub='',w='')=>`<div class="r${w}"><span>${l}${sub}</span><div class="ctl"><button type="button" data-k="${k}" data-d="-1" aria-label="${l} one less">−</button><b>${k==='p'?(x.p??'–'):x[k]}</b><button type="button" data-k="${k}" data-d="1" aria-label="${l} one more">+</button></div></div>`;
+  $('stats').innerHTML=row('p','Putts',isGir(sc,x.p,par)?'<span class="gir">GIR</span>':'',' wide')+
+   (par>3?`<div class="r wide fw"><span>Drive</span><div class="ctl">${[['L','Left'],['H','Fairway'],['R','Right'],['S','Short']].map(([v,t])=>`<button type="button" data-f="${v}" aria-pressed="${x.f===v}">${t}</button>`).join('')}</div></div>`:'')+
+   row('sand','Bunker')+row('pen','Penalties')+row('drop','Drops');
 }
 $('stats').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const x=stats[cur];
@@ -433,17 +527,15 @@ $('stats').addEventListener('click',e=>{
   }
   renderPlay();saveDraft();
 });
-function setFS(v){
-  fs=!!v&&!$('holesW').hidden;$('holesW').classList.toggle('fs',fs);document.body.style.overflow=fs?'hidden':'';
-  renderPlay();saveDraft();
-}
-$('fsB').addEventListener('click',()=>setFS(true));
-$('back').addEventListener('click',()=>{setFS(false);$('holesW').scrollIntoView({block:'start'})});
-addEventListener('keydown',e=>{if(!fs)return;if(e.key==='Escape')$('back').click();else if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
-let sx=null,sy=0;
-$('holesW').addEventListener('touchstart',e=>{if(fs){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
-$('holesW').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)(dx<0?$('next'):$('prev')).click()});
-let warnC=null,errBad=null;
+$('back').addEventListener('click',()=>go('card'));
+addEventListener('keydown',e=>{if(scr!=='hole')return;if(e.key==='Escape')$('back').click();else if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
+let sx=null,sy=0,tapAt=0;
+// If the phone stalls, a tap can still be waiting when a swipe arrives. Skip that swipe, so the tap can't score the wrong hole.
+$('s-hole').addEventListener('touchend',e=>{if(e.target.closest('button'))tapAt=performance.now()},{passive:true});
+$('s-hole').addEventListener('click',e=>{if(e.isTrusted)tapAt=0},true);
+$('s-hole').addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+$('s-hole').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(performance.now()-tapAt<500&&!e.target.closest('button'))return;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)(dx<0?$('next'):$('prev')).click()});
+let warnC=null;
 function warn(m,ok){warnC=ok;$('wmsg').textContent=m;$('warn').hidden=false}
 function clearWarn(){warnC=null;$('warn').hidden=true}
 $('wx').addEventListener('click',clearWarn);
@@ -460,19 +552,21 @@ $('parB').addEventListener('click',()=>{if(!setH(play.par[cur]))return;if(cur<17
 $('prev').addEventListener('click',()=>{if(cur>0){cur--;renderPlay();saveDraft()}});
 $('next').addEventListener('click',()=>{
   if(holes[cur]==null)holes[cur]=play.par[cur];
-  if(cur<17)cur++;else{const m=holes.findIndex(h=>h==null);if(m>=0)cur=m;else{if(fs){setFS(false);$('holesW').scrollIntoView({block:'start'})}$('save').focus()}}
+  if(cur<17)cur++;else{const m=holes.findIndex(h=>h==null);if(m>=0)cur=m;else{go('card');return}}
   renderPlay();saveDraft();
 });
-document.querySelector('.play').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){cur=+b.dataset.h;renderPlay();saveDraft()}});
-$('discard').addEventListener('click',()=>{if(Date.now()-armed>5000){armed=Date.now();$('err').textContent='Tap “Clear this scorecard” again to clear every hole.';return}armed=0;$('err').textContent='';holes=Array(18).fill(null);stats=Array.from({length:18},blank);cur=0;renderPlay();saveDraft();formUI()});
+$('discard').addEventListener('click',()=>ask('Clear every score on this scorecard?','Clear scores','Keep my scores',()=>{
+  if(play){holes=Array(18).fill(null);stats=Array.from({length:18},blank)}
+  cur=0;$('score').value='';$('err').textContent='';formUI();saveDraft();
+}));
 
 /* ---------- draft (kept on this device until saved) ---------- */
-function saveDraft(){try{if(play)localStorage.setItem(DR,JSON.stringify({play,holes,stats,cur,entry,fs,date:$('date').value}));else localStorage.removeItem(DR)}catch(e){}}
+function saveDraft(){try{if(play)localStorage.setItem(DR,JSON.stringify({play,holes,stats,cur,entry:byHole()||!$('score').value?'holes':'total',fs:at==='hole',total:$('score').value,date:$('date').value}));else localStorage.removeItem(DR)}catch(e){}}
 function clearDraft(){try{localStorage.removeItem(DR)}catch(e){}}
 function loadDraft(){
-  try{const d=JSON.parse(localStorage.getItem(DR)||'null');if(!d||!d.play||!ok18(d.play.par)||!Array.isArray(d.holes)||d.holes.length!==18)return;
-    play=d.play;holes=d.holes.map(h=>h==null?null:+h);stats=Array.isArray(d.stats)&&d.stats.length===18?d.stats.map(x=>({...blank(),...x})):Array.from({length:18},blank);cur=Math.max(0,Math.min(17,d.cur|0));entry=d.entry==='total'?'total':'holes';
-    if(d.date)$('date').value=d.date;$('cq').value=play.name;
+  try{const d=JSON.parse(localStorage.getItem(DR)||'null');if(!d||!d.play||(d.play.par&&!ok18(d.play.par))||!Array.isArray(d.holes)||d.holes.length!==18)return;
+    play=d.play;holes=d.holes.map(h=>h==null?null:+h);stats=Array.isArray(d.stats)&&d.stats.length===18?d.stats.map(x=>({...blank(),...x})):Array.from({length:18},blank);cur=Math.max(0,Math.min(17,d.cur|0));at=d.fs&&play.par?'hole':'card';
+    if(d.date)$('date').value=d.date;if(d.total)$('score').value=d.total;
   }catch(e){}
 }
 $('date').addEventListener('change',saveDraft);
@@ -495,11 +589,11 @@ $('f').addEventListener('submit',async e=>{
   e.preventDefault();$('err').textContent='';
   const r={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:$('date').value,created:Date.now()};
   if(!r.date){$('err').textContent='Pick a date.';return}
-  if(play&&entry==='holes'){
+  if(byHole()){
     const m=holes.findIndex(h=>h==null);
-    if(m>=0){$('err').textContent=`Hole ${m+1} has no score yet.`;cur=m;renderPlay();return}
+    if(m>=0){$('err').textContent=`Hole ${m+1} has no score yet.`;cur=m;formUI();return}
     const bad=holes.findIndex((h,i)=>h<minScore(stats[i]));
-    if(bad>=0){errBad=bad;$('err').textContent=`Hole ${bad+1}: putts, bunker shots and penalties add up to more than the score allows. Fix it before saving.`;cur=bad;renderPlay();return}
+    if(bad>=0){$('err').textContent=`Hole ${bad+1}: putts, bunker shots and penalties add up to more than the score allows. Tap it to fix it.`;cur=bad;formUI();return}
     Object.assign(r,{courseId:play.courseId,course:play.name,tee:play.tee,rating:play.rating,slope:play.slope,holes:[...holes],pars:[...play.par],stats:stats.map(x=>({...x})),gross:sum(holes),score:sum(holes.map((h,i)=>Math.min(h,maxOn(i))))});
   }else if(play){
     Object.assign(r,{courseId:play.courseId,course:play.name,tee:play.tee,rating:play.rating,slope:play.slope,score:+$('score').value});
@@ -511,24 +605,21 @@ $('f').addEventListener('submit',async e=>{
   $('save').disabled=true;
   try{
     await addRound(r);
-    clearDraft();play=null;holes=null;sel=null;other=false;cur=0;
-    $('cq').value='';$('score').value='';$('date').value=today();
-    setFS(false);toast('Round saved',false);
-  }catch(x){$('err').textContent='Could not save. Try again.'}
-  formUI();
+    resetForm();clearDraft();go('rounds');toast('Round saved',false);
+  }catch(x){$('err').textContent='Could not save. Try again.';$('save').disabled=false}
 });
 
-loadDraft();formUI();try{if(JSON.parse(localStorage.getItem(DR)||'{}').fs)setFS(true)}catch(e){}
-mode='local';loadLocal();formUI();
+mode='local';loadLocal();loadDraft();
+history.replaceState(null,'',location.pathname+location.search);
 // In the iPhone app, get the live course list from the website; fall back to the copy bundled in the app.
 const native=!!window.Capacitor?.isNativePlatform?.();
 const SITE='https://cryptococktail.github.io/golf-score-tracker/';
 const getJSON=u=>fetch(u,{cache:'no-cache'}).then(x=>x.ok?x.json():Promise.reject(x.status));
 (native?getJSON(SITE+'courses.json').catch(()=>getJSON('courses.json')):getJSON('courses.json')).then(j=>{
   courses=(Array.isArray(j.courses)?j.courses:[]).filter(c=>c&&c.id).map(c=>norm(String(c.id),c));
-  if(sel){const c=courses.find(c=>c.id===sel.id);if(c)sel=c}
-  if(!$('cl').hidden)listCourses();
-}).catch(()=>{courseErr=true;if(!$('cl').hidden)listCourses()});
+  const id=sel?sel.id:play&&play.courseId;if(id)sel=courses.find(c=>c.id===id)||sel;
+  if(scr==='home'||scr==='card')refresh();
+}).catch(()=>{courseErr=true;if(scr==='home')refresh()});
 try{navigator.storage?.persist?.()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
@@ -541,8 +632,7 @@ $('bDl').addEventListener('click',async()=>{
   const u=URL.createObjectURL(new Blob([backupText()],{type:'application/json'})),a=document.createElement('a');
   a.href=u;a.download='golf-rounds-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
 });
-$('bCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(backupText());toast('Backup copied. Paste it somewhere safe, like Notes.',false)}catch(e){$('bRs').click();$('rsT').value=backupText();$('rsT').select();$('rsMsg').textContent='Copying was blocked. The backup is in the box above: select it and copy it yourself.'}});
-$('bRs').addEventListener('click',()=>{const o=$('rsW').hidden;$('rsW').hidden=!o;$('bRs').setAttribute('aria-expanded',String(o))});
+$('bCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(backupText());toast('Backup copied. Paste it somewhere safe, like Notes.',false)}catch(e){$('rsT').value=backupText();$('rsT').select();$('rsMsg').textContent='Copying was blocked. The backup is in the box above: select it and copy it yourself.'}});
 $('rsF').addEventListener('change',async e=>{const f=e.target.files[0];if(f){$('rsT').value=await f.text();$('rsMsg').textContent='File loaded. Tap Restore.'}});
 const okRound=r=>r&&typeof r==='object'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&typeof r.course==='string'&&r.course&&[r.score,r.rating,r.slope].every(v=>Number.isFinite(+v)&&+v>0)&&(r.holes==null||(Array.isArray(r.holes)&&r.holes.length===18));
 $('rsGo').addEventListener('click',()=>{
@@ -556,6 +646,37 @@ $('rsGo').addEventListener('click',()=>{
   if(add)$('rsT').value='';
 });
 render();
+
+/* ---------- rounds from the Apple Watch (iPhone app only) ---------- */
+const watch=native&&window.Capacitor?.Plugins?.WatchRounds;
+const watchSeen=new Set();
+async function pullWatch(){
+  let list;try{list=JSON.parse((await watch.pending()).rounds)}catch(e){return}
+  const have=new Set(rounds.map(r=>r.id));let add=0;const got=[];
+  list.sort((a,b)=>(a.created||0)-(b.created||0)).forEach(w=>{
+    if(watchSeen.has(w.id))return;
+    if(!have.has(w.id)){
+      if(!ok18(w.holes)||!ok18(w.pars))return;
+      const {si,...r}=w,p={par:w.pars,si:ok18(si)?si:null,rating:w.rating,slope:w.slope};
+      r.score=sum(r.holes.map((h,i)=>Math.min(h,maxOn(i,p))));
+      if(!okRound(r))return;
+      rounds.push(r);have.add(r.id);add++;render();
+    }
+    got.push(w.id);
+  });
+  if(!got.length)return;
+  saveLocal();
+  // The phone keeps its own copy until the round is known to be in storage here.
+  try{const s=new Set(JSON.parse(localStorage.getItem(LS)).map(r=>r.id));if(!got.every(id=>s.has(id)))return}catch(e){return}
+  got.forEach(id=>watchSeen.add(id));
+  if(add)toast(add===1?'Round added from your Apple Watch':add+' rounds added from your Apple Watch',false);
+  setTimeout(()=>watch.imported({ids:got}).catch(()=>{}),1500);
+}
+if(watch){
+  addEventListener('watchrounds',pullWatch);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullWatch()});
+  pullWatch();
+}
 }
 </script>
 </body>

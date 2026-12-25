@@ -3,8 +3,9 @@
 A phone-friendly website for logging golf rounds and tracking your handicap index.
 
 - Pick a course from a searchable list and choose your tees
-- Score one hole per screen: score, putts, drive, bunker shots, penalty strokes and drops
-- Or use the basic scorecard view, or enter a total only
+- Opens on a welcome screen with your rounds played, average score, handicap and last three scores
+- Search for a course, pick your tees, then type a total score on the scorecard
+- Or score hole by hole, one hole per screen: score, putts, drive, bunker shots, penalty strokes and drops
 - Adjusted gross score (net double bogey), score differentials and a World Handicap System index, with a trend chart
 - Per-round stats (putts, fairways, greens in regulation, scrambling) and averages over your last 5 rounds
 - Installs to the iPhone or Android Home Screen and keeps working with a weak signal on the course
@@ -98,6 +99,14 @@ What changes in the app:
 - The course list is fetched from the live website, so pushing a new `courses.json` updates the app too. With no signal it uses the copy bundled at build time.
 - **Download backup** opens the iPhone share sheet (save to Files, Notes, AirDrop, and so on).
 - Rounds are stored in the app's own storage, separate from Safari and from the Home Screen web app. Restore a backup inside the app to bring rounds over.
+
+### Apple Watch app
+
+`ios/App/GolfWatch` is a native SwiftUI watch app (watchOS 10 or later), embedded in the iPhone app. It scores a round hole by hole, with or without the iPhone nearby, and keeps it on the watch until the iPhone confirms it has it. The iPhone app then works out the adjusted score and adds the round to the list.
+
+- The scoring rules are in `GolfWatch/Models.swift` and in `index.html`. Change both together.
+- Watch to iPhone delivery doesn't work in the simulators, so test it on a real watch and iPhone.
+- If you change the bundle identifier, change it for the **GolfWatch** target too (`<your id>.watchkitapp`), along with its companion app identifier.
 
 ### What you need
 

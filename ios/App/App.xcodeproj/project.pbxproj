@@ -17,7 +17,40 @@
 		9575E845302683A8004C1ED7 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E844302683A6004C1ED7 /* App.swift */; };
 		9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E846302683BC004C1ED7 /* CapacitorView.swift */; };
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
+		60FA7C400000000000000001 /* GolfWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FA7C400000000000000002 /* GolfWatchApp.swift */; };
+		60FA7C400000000000000003 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FA7C400000000000000004 /* Models.swift */; };
+		60FA7C400000000000000005 /* RoundStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FA7C400000000000000006 /* RoundStore.swift */; };
+		60FA7C400000000000000007 /* CourseList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FA7C400000000000000008 /* CourseList.swift */; };
+		60FA7C400000000000000009 /* ScoringView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FA7C40000000000000000A /* ScoringView.swift */; };
+		60FA7C40000000000000000B /* WatchInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FA7C40000000000000000C /* WatchInbox.swift */; };
+		60FA7C40000000000000000D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 60FA7C40000000000000000E /* Assets.xcassets */; };
+		60FA7C40000000000000000F /* courses.json in Resources */ = {isa = PBXBuildFile; fileRef = 60FA7C400000000000000010 /* courses.json */; };
+		60FA7C400000000000000011 /* GolfWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 60FA7C400000000000000012 /* GolfWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		60FA7C400000000000000013 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 60FA7C400000000000000014;
+			remoteInfo = GolfWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		60FA7C400000000000000015 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				60FA7C400000000000000011 /* GolfWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
@@ -31,6 +64,15 @@
 		9575E844302683A6004C1ED7 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		9575E846302683BC004C1ED7 /* CapacitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapacitorView.swift; sourceTree = "<group>"; };
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		60FA7C400000000000000002 /* GolfWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GolfWatchApp.swift; sourceTree = "<group>"; };
+		60FA7C400000000000000004 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		60FA7C400000000000000006 /* RoundStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundStore.swift; sourceTree = "<group>"; };
+		60FA7C400000000000000008 /* CourseList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseList.swift; sourceTree = "<group>"; };
+		60FA7C40000000000000000A /* ScoringView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoringView.swift; sourceTree = "<group>"; };
+		60FA7C40000000000000000C /* WatchInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchInbox.swift; sourceTree = "<group>"; };
+		60FA7C40000000000000000E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		60FA7C400000000000000010 /* courses.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = courses.json; path = ../../../courses.json; sourceTree = "<group>"; };
+		60FA7C400000000000000012 /* GolfWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GolfWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -42,6 +84,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		60FA7C400000000000000016 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -49,6 +98,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3061FED79650016851F /* App */,
+				60FA7C400000000000000019 /* GolfWatch */,
 				504EC3051FED79650016851F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -57,6 +107,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				60FA7C400000000000000012 /* GolfWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -69,6 +120,7 @@
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
 				9575E848302683D5004C1ED7 /* SceneDelegate.swift */,
+				60FA7C40000000000000000C /* WatchInbox.swift */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
 				504EC3131FED79650016851F /* Info.plist */,
@@ -76,6 +128,20 @@
 				50B271D01FEDC1A000F3C39B /* public */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		60FA7C400000000000000019 /* GolfWatch */ = {
+			isa = PBXGroup;
+			children = (
+				60FA7C400000000000000002 /* GolfWatchApp.swift */,
+				60FA7C400000000000000004 /* Models.swift */,
+				60FA7C400000000000000006 /* RoundStore.swift */,
+				60FA7C400000000000000008 /* CourseList.swift */,
+				60FA7C40000000000000000A /* ScoringView.swift */,
+				60FA7C40000000000000000E /* Assets.xcassets */,
+				60FA7C400000000000000010 /* courses.json */,
+			);
+			path = GolfWatch;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -88,10 +154,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				60FA7C400000000000000015 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				60FA7C40000000000000001A /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -99,6 +167,23 @@
 			);
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		60FA7C400000000000000014 /* GolfWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 60FA7C40000000000000001B /* Build configuration list for PBXNativeTarget "GolfWatch" */;
+			buildPhases = (
+				60FA7C400000000000000018 /* Sources */,
+				60FA7C400000000000000016 /* Frameworks */,
+				60FA7C400000000000000017 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GolfWatch;
+			productName = GolfWatch;
+			productReference = 60FA7C400000000000000012 /* GolfWatch.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -134,6 +219,7 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				60FA7C400000000000000014 /* GolfWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -151,6 +237,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		60FA7C400000000000000017 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				60FA7C40000000000000000D /* Assets.xcassets in Resources */,
+				60FA7C40000000000000000F /* courses.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -162,10 +257,31 @@
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
+				60FA7C40000000000000000B /* WatchInbox.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		60FA7C400000000000000018 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				60FA7C400000000000000001 /* GolfWatchApp.swift in Sources */,
+				60FA7C400000000000000003 /* Models.swift in Sources */,
+				60FA7C400000000000000005 /* RoundStore.swift in Sources */,
+				60FA7C400000000000000007 /* CourseList.swift in Sources */,
+				60FA7C400000000000000009 /* ScoringView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		60FA7C40000000000000001A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 60FA7C400000000000000014 /* GolfWatch */;
+			targetProxy = 60FA7C400000000000000013 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC3101FED79650016851F /* LaunchScreen.storyboard */ = {
@@ -330,6 +446,62 @@
 			};
 			name = Release;
 		};
+		60FA7C40000000000000001C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Golf;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = io.github.cryptococktail.golf;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.cryptococktail.golf.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		60FA7C40000000000000001D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Golf;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = io.github.cryptococktail.golf;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.cryptococktail.golf.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -347,6 +519,15 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		60FA7C40000000000000001B /* Build configuration list for PBXNativeTarget "GolfWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				60FA7C40000000000000001C /* Debug */,
+				60FA7C40000000000000001D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
