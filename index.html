@@ -394,6 +394,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const fmtD=s=>pd(s).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 const sum=a=>a.reduce((s,x)=>s+(+x||0),0);
+const pos=v=>Number.isFinite(+v)&&+v>0;
 const LS='golf-rounds-v1',DR='golf-draft-v1';
 let courseErr=false,rounds=[],courses=[],last=null,mode=null,curIdx=null;
 // form state
@@ -404,11 +405,16 @@ const NINE={front:'Front 9',back:'Back 9'};
 const mate=()=>({n:'',h:Array(18).fill(null),t:''});
 const mates3=()=>[mate(),mate(),mate()];
 let nine=null,np=0,mates=mates3(),oth=false;
+// Live round: its id and start, when each thing last changed (TS), and what the watch has been told. See "live round" below.
+let rid=null,born=0,TS=null,setT=0,mt=0,pub=false,fin=null,base=null,ended=[],gone=[],rev=0,lastPush=null,pushT,away=true;
+const soft=new Map(),hard=new Set();
 const lo=()=>nine==='back'?9:0,hi=()=>nine==='front'?9:18;
 const act=()=>[...Array(18).keys()].slice(lo(),hi());
 const team=()=>mates.slice(0,np);
 const nm=(m,j)=>m.n.trim()||'Player '+(j+2);
 const toPar=d=>d===0?'E':d>0?'+'+d:String(d);
+const native=!!window.Capacitor?.isNativePlatform?.();
+const watch=native&&window.Capacitor?.Plugins?.WatchRounds;   // only in the iPhone app
 
 // WHS: lowest differentials used and adjustment, by number of rounds
 const T={3:[1,-2],4:[1,-1],5:[1,0],6:[2,-1],7:[2,0],8:[2,0],9:[3,0],10:[3,0],11:[3,0],12:[4,0],13:[4,0],14:[4,0],15:[5,0],16:[5,0],17:[6,0],18:[6,0],19:[7,0]};
@@ -501,6 +507,7 @@ function show(n){
   if(n!=='home')searching(false);
   if($('undo').hidden)$('toast').style.display='none';   // a plain message shouldn't cover the next screen's buttons
   scr=n;oth=false;if(n==='card'||n==='hole')at=n;
+  if(n==='home')takePeer();
   SCR.forEach(s=>{$('s-'+s).hidden=s!==n});
   clearWarn();arm(null);$('err').textContent=$('sErr').textContent='';refresh();saveDraft();
 }
@@ -529,8 +536,9 @@ function renderHome(){
   $('l3H').hidden=!n;
   $('hNote').textContent=!n?'Your scores will show here once you save a round.':curIdx==null?`Your handicap appears after 3 rounds${full.length<n?' of 18 holes':''}.`:'';
   $('hNote').hidden=!$('hNote').textContent;
-  $('resume').hidden=!started();
-  if(started())$('resT').textContent=play?[play.name,play.tee,byHole()?tally().n+` of ${act().length} holes`:$('score').value?'total '+$('score').value:''].filter(Boolean).join(' · '):$('course').value.trim()||'Other course';
+  const open=started()||fromWatch();
+  $('resume').hidden=!open;
+  if(open)$('resT').textContent=play?[play.name,play.tee,byHole()?tally().n+` of ${act().length} holes`:$('score').value?'total '+$('score').value:''].filter(Boolean).join(' · '):$('course').value.trim()||'Other course';
   listCourses();
 }
 $('resume').addEventListener('click',()=>go(at));
@@ -553,10 +561,10 @@ function listCourses(){
 $('cl').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const c=b.dataset.c?courses.find(c=>c.id===b.dataset.c):null;
-  if(started()&&(c?play&&play.courseId===c.id:other)){go('card');return}
+  if((started()||fromWatch())&&(c?play&&play.courseId===c.id:other)){go('card');return}
   const typed=!c&&b.textContent.startsWith('Other course')?'':$('cq').value.trim();
   const start=()=>{startRound(c);if(!c)$('course').value=typed;go('setup')};
-  if(started())ask(`You have an unfinished round${play?' at '+play.name:''}. Starting a new one clears it.`,'Clear it and start new','Keep my round',start);else start();
+  if(started())ask(fin?`Your round at ${play.name} is missing other players’ scores. Starting a new one saves it without them.`:`You have an unfinished round${play?' at '+play.name:''}. Starting a new one clears it.`,fin?'Save it and start new':'Clear it and start new','Keep my round',start);else start();
 });
 function searching(on){
   $('s-home').classList.toggle('searching',on);$('cqX').hidden=!on;
@@ -569,7 +577,7 @@ $('cq').addEventListener('keydown',e=>{
   else if(e.key==='Enter'){const b=$('cl').querySelectorAll('button');if($('cq').value.trim()&&b.length===2)b[0].click();else $('cq').blur()}
 });
 $('cqX').addEventListener('click',()=>{searching(false);listCourses()});
-function resetForm(){play=null;holes=null;stats=null;sel=null;other=false;cur=0;at='card';nine=null;np=0;mates=mates3();['score','course','rating','slope'].forEach(i=>$(i).value='');$('date').value=today()}
+function resetForm(){dropLive('discarded');play=null;holes=null;stats=null;sel=null;other=false;cur=0;at='card';nine=null;np=0;mates=mates3();['score','course','rating','slope'].forEach(i=>$(i).value='');$('date').value=today()}
 function startRound(c){
   resetForm();
   if(!c){other=true;return}
@@ -650,7 +658,7 @@ function formUI(){
     const t=tally(),one=(l,a)=>{const n=thru(a).length;return `<div class="lab"><span>${esc(l)}</span><b>${n?gross(a):'–'}</b><small>${n?toPar(over(a))+(n<N?` thru ${n}`:''):''}</small></div>`};
     $('tots').insertAdjacentHTML('beforeend',np?one('You',holes)+tm.map((m,j)=>one(nm(m,j),m.h)).join(''):`<div class="lab"><span>Total so far</span><b>${t.g} (${t.tp})</b><small>${t.n} of ${N} holes${!nine&&t.adj!==t.g?` · ${t.adj} adjusted`:''}</small></div>`);
   }
-  $('hint').textContent=bh?'Tap any hole to change it.':nine?'9-hole rounds are saved, but don’t count toward your handicap.':'For a total score, count no hole above double bogey plus your strokes on it.';
+  $('hint').textContent=fin?'Finished on your Apple Watch. Add the missing scores, then save.':bh?'Tap any hole to change it.':nine?'9-hole rounds are saved, but don’t count toward your handicap.':'For a total score, count no hole above double bogey plus your strokes on it.';
   $('hbh').hidden=!par;
   $('hbh').textContent=!bh?'Score hole by hole':nextHole()<0?'Edit hole scores':'Continue at hole '+(nextHole()+1);
   $('save').disabled=!mode||!(other||play);
@@ -752,9 +760,11 @@ $('stats').addEventListener('click',e=>{
   x[k]=nv;
   renderPlay();saveDraft();
 });
+// Fills in par without claiming it was entered, so a score from the watch still replaces it.
+function fillPar(){if(holes[cur]==null){holes[cur]=play.par[cur];soft.set(cur,holes[cur])}}
 // Logged strokes can't exceed the hole's score. Says why when they would.
 function canLog(k,nv){
-  if(holes[cur]==null)holes[cur]=play.par[cur];
+  fillPar();
   const sc=holes[cur],t={...stats[cur],[k]:nv};
   const need=k==='drop'?nv:used(t)+1,h=cur;if(need>sc){warn(k==='drop'?`Only ${sc} strokes on this hole, so no more than ${sc} drops. Raise the score first.`:`Putts, bunker shots, penalties and out of bounds can't go past ${sc-1} with a score of ${sc} (the tee shot counts too). Raise the score to ${need} first.`,()=>cur!==h||holes[h]>=need);return false}
   return true;
@@ -818,7 +828,7 @@ const minScore=x=>Math.max(1,used(x)+1,+x.drop||0);
 function setH(v){
   const lo=minScore(stats[cur]);v=Math.min(15,v);
   if(v<lo){const h=cur;warn(`This hole already has ${used(stats[cur])} putts, bunker shots, penalties and out of bounds${stats[cur].drop?`, plus ${stats[cur].drop} drops`:''}, so the score can't be below ${lo}. Lower those first.`,()=>cur!==h||minScore(stats[h])<=v);renderPlay();return false}
-  holes[cur]=v;renderPlay();saveDraft();return true;
+  holes[cur]=v;soft.delete(cur);hard.add(cur);renderPlay();saveDraft();return true;
 }
 $('minus').addEventListener('click',()=>setH((holes[cur]??play.par[cur])-1));
 $('plus').addEventListener('click',()=>setH((holes[cur]??play.par[cur])+1));
@@ -826,21 +836,21 @@ $('parB').addEventListener('click',()=>{if(!setH(play.par[cur]))return;if(blankO
 $('prev').addEventListener('click',()=>{if(oth)setOth(false);else if(cur>lo()){cur--;renderPlay();saveDraft()}});
 $('next').addEventListener('click',()=>{
   if(!oth){
-    if(holes[cur]==null)holes[cur]=play.par[cur];
+    fillPar();
     if(blankOth()){setOth(true);return}
   }
   oth=false;
   if(cur<hi()-1)cur++;else{const m=noScore();if(m>=0)cur=m;else{go('card');return}}
   renderPlay();saveDraft();
 });
-$('discard').addEventListener('click',()=>ask('Clear every score on this scorecard?','Clear scores','Keep my scores',()=>{
+$('discard').addEventListener('click',()=>fin?ask('Save your round without the missing scores?','Save without them','Go back',()=>{resetForm();clearDraft();go('home')}):ask('Clear every score on this scorecard?','Clear scores','Keep my scores',()=>{
   if(play){holes=Array(18).fill(null);stats=Array.from({length:18},blank)}
   mates.forEach(m=>{m.h=Array(18).fill(null);m.t=''});
   cur=lo();$('score').value='';$('err').textContent='';formUI();saveDraft();
 }));
 
 /* ---------- draft (kept on this device until saved) ---------- */
-function saveDraft(){try{if(play)localStorage.setItem(DR,JSON.stringify({play,holes,stats,cur,nine,np,mates,entry:byHole()||!$('score').value?'holes':'total',fs:at==='hole',total:$('score').value,date:$('date').value}));else localStorage.removeItem(DR)}catch(e){}}
+function saveDraft(){track();try{if(play)localStorage.setItem(DR,JSON.stringify({live:rid?{rid,born,TS,setT,mt,pub,fin}:undefined,play,holes,stats,cur,nine,np,mates,entry:byHole()||!$('score').value?'holes':'total',fs:at==='hole',total:$('score').value,date:$('date').value}));else localStorage.removeItem(DR)}catch(e){}}
 function clearDraft(){try{localStorage.removeItem(DR)}catch(e){}}
 function loadDraft(){
   try{const d=JSON.parse(localStorage.getItem(DR)||'null');if(!d||!d.play||(d.play.par&&!ok18(d.play.par))||!Array.isArray(d.holes)||d.holes.length!==18)return;
@@ -848,9 +858,171 @@ function loadDraft(){
     if(Array.isArray(d.mates)&&d.mates.length===3&&d.mates.every(m=>m&&Array.isArray(m.h)&&m.h.length===18)){mates=d.mates.map(m=>({n:String(m.n||''),h:m.h.map(h=>h==null?null:+h),t:String(m.t??'')}));np=Math.max(0,Math.min(3,d.np|0))}
     cur=Math.max(lo(),Math.min(hi()-1,d.cur|0));at=d.fs&&play.par?'hole':'card';
     if(d.date)$('date').value=d.date;if(d.total)$('score').value=d.total;
+    const l=d.live;if(watch&&l&&l.rid&&okT(l.TS)){({rid,born,TS,setT,mt,pub,fin}=l);base=snap()}
   }catch(e){}
 }
 $('date').addEventListener('change',saveDraft);
+
+/* ---------- live round, shared with the Apple Watch (iPhone app only) ----------
+   Every score and stat carries the time it was last changed, and the newest change to each one wins. So the
+   phone and the watch can both score out of reach of each other and still end up equal, in whatever order
+   messages arrive. The same rules are in ios/App/GolfWatch/LiveSync.swift. Change both together.
+   The other players' scores stay on the phone; the watch only gets their names. */
+const LV='golf-live-v1',KS=['s','p','f','pen','drop','sand','ob'];
+const newId=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const okT=t=>Array.isArray(t)&&t.length===18&&t.every(x=>Array.isArray(x)&&x.length===KS.length&&x.every(v=>Number.isFinite(v)&&v>=0));
+// Phone times are even and watch times are odd, so two changes never tie. A soft change loses to any score really entered.
+const tick=(old,sft)=>{const n=sft?old+1:Math.max(Date.now(),old+1);return n%2?n+1:n};
+const inRound=()=>['setup','card','hole'].includes(scr);
+const fromWatch=()=>!!(rid&&pub&&play&&setT%2);
+const setupOf=()=>({courseId:play.courseId,course:play.name,tee:play.tee,rating:play.rating,slope:Math.round(play.slope),par:play.par,si:play.si||null,yards:play.yards||null,nine,date:$('date').value,players:team().map(nm)});
+const snap=()=>({h:holes.map((s,i)=>KS.map(k=>k==='s'?s:stats[i][k])),setup:JSON.stringify(setupOf()),own:JSON.stringify([np,mates,$('score').value])});
+// Compares the round with how it was last time, and gives everything that changed a new time.
+function track(){
+  if(!watch||!play||!play.par||!holes)return;
+  if(!rid){rid=newId();born=Date.now();TS=Array.from({length:18},()=>KS.map(()=>0));setT=mt=0;pub=false;fin=null;base=null}
+  const now=snap();
+  now.h.forEach((a,i)=>a.forEach((v,k)=>{
+    if(v!==(base?base.h[i][k]:k&&k!==1&&k!==2?0:null)||(!k&&hard.has(i)))TS[i][k]=tick(TS[i][k],!k&&soft.has(i)&&soft.get(i)===v);
+  }));
+  soft.clear();hard.clear();
+  if(!base||now.setup!==base.setup)setT=tick(setT);
+  if(base&&now.own!==base.own)mt=tick(mt);
+  base=now;
+  if(['card','hole'].includes(scr)||byHole())pub=true;   // before that, the course is only being looked at
+  clearTimeout(pushT);pushT=setTimeout(pushLive,120);
+}
+const copy=x=>JSON.parse(JSON.stringify(x));
+const liveDoc=()=>{track();return copy({id:rid,created:born,setup:setupOf(),setupT:setT,mt,holes,stats,t:TS})};
+function okDoc(d){
+  const u=d&&d.setup,n=v=>v==null?null:+v;
+  if(!u||!/^[\w-]{1,64}$/.test(d.id)||!u.courseId||!u.course||!pos(u.rating)||!pos(u.slope)||!ok18(u.par)||!okT(d.t)||!/^\d{4}-\d{2}-\d{2}$/.test(u.date))return null;
+  if(!Array.isArray(d.holes)||d.holes.length!==18||!d.holes.every(h=>h==null||(h>=1&&h<=15))||!Array.isArray(d.stats)||d.stats.length!==18)return null;
+  return {id:d.id,created:+d.created||0,setupT:+d.setupT||0,mt:+d.mt||0,holes:d.holes.map(n),t:copy(d.t),
+    stats:d.stats.map(x=>({p:n(x?.p),f:x?.f??null,pen:+x?.pen||0,drop:+x?.drop||0,sand:+x?.sand||0,ob:+x?.ob||0})),
+    setup:{courseId:String(u.courseId),course:String(u.course),tee:String(u.tee||''),rating:+u.rating,slope:+u.slope,par:u.par.map(Number),si:ok18(u.si)?u.si.map(Number):null,yards:ok18(u.yards)?u.yards.map(Number):null,nine:Object.hasOwn(NINE,u.nine||'')?u.nine:null,date:u.date,players:(Array.isArray(u.players)?u.players:[]).slice(0,3).map(String)}};
+}
+// True when a has a change that b lacks.
+const ahead=(a,b)=>a.mt>b.mt||a.t.some((x,i)=>x.some((v,k)=>v>b.t[i][k]));
+// The same round, also when each device started it on its own while they were out of reach.
+const same=(a,b)=>a.id===b.id||(a.setup.courseId===b.setup.courseId&&a.setup.date===b.setup.date&&Math.abs(a.created-b.created)<5*36e5&&!a.holes.some((h,i)=>h!=null&&b.holes[i]!=null&&h!==b.holes[i]));
+function mergeDoc(a,b){
+  const m=copy(a);
+  if(b.created<a.created||(b.created===a.created&&b.id<a.id)){m.id=b.id;m.created=b.created}
+  // The phone's setup wins, because only it knows about nine holes and other players.
+  const pa=a.setupT%2===0,pb=b.setupT%2===0;
+  if(pa===pb?b.setupT>a.setupT:pb){m.setup=copy(b.setup);m.setupT=b.setupT}
+  m.mt=Math.max(a.mt,b.mt);
+  b.t.forEach((x,i)=>x.forEach((v,k)=>{if(v>m.t[i][k]){m.t[i][k]=v;if(k)m.stats[i][KS[k]]=b.stats[i][KS[k]];else m.holes[i]=b.holes[i]}}));
+  return m;
+}
+const ixOf=d=>[...Array(18).keys()].filter(i=>d.setup.nine==='front'?i<9:d.setup.nine==='back'?i>8:true);
+const whole=d=>ixOf(d).every(i=>d.holes[i]!=null&&d.holes[i]>=minScore(d.stats[i]));
+// Puts a merged round on screen. Players and typed totals stay as they are.
+function useDoc(d){
+  const u=d.setup;rid=d.id;born=d.created;TS=d.t;mt=d.mt;holes=d.holes;stats=d.stats;
+  if(d.setupT!==setT){
+    setT=d.setupT;play={courseId:u.courseId,name:u.course,tee:u.tee,rating:u.rating,slope:u.slope,par:u.par,si:u.si,yards:u.yards};
+    nine=u.nine;$('date').value=u.date;sel=courses.find(c=>c.id===u.courseId)||null;other=false;
+  }
+  cur=Math.max(lo(),Math.min(hi()-1,cur));soft.clear();hard.clear();base=snap();
+}
+function loadLive(){try{const l=JSON.parse(localStorage.getItem(LV)||'{}');ended=(Array.isArray(l.ended)?l.ended:[]).filter(x=>x&&x.id&&okDoc(x.doc));gone=Array.isArray(l.gone)?l.gone:[];rev=+l.rev||0}catch(e){}}
+function pushLive(){
+  if(!watch)return;clearTimeout(pushT);
+  const live=play&&play.par&&rid&&pub&&!fin?liveDoc():null;clearTimeout(pushT);
+  const c=JSON.stringify([live,ended]);if(c===lastPush)return;lastPush=c;
+  rev=Math.max(Date.now(),rev+1);
+  try{localStorage.setItem(LV,JSON.stringify({ended,gone,rev}))}catch(e){}
+  watch.push({state:JSON.stringify({rev,live,ended})}).catch(()=>{lastPush=null});
+}
+function addEnded(d,how,t){
+  ended=ended.filter(x=>x.id!==d.id);ended.push({id:d.id,how,t,doc:d});
+  while(ended.length>3)gone.push(ended.shift().id);
+  gone=gone.slice(-50);
+}
+// Lets go of the round on screen. With a reason, the watch is told and lets go of it too.
+function dropLive(how){
+  if(!rid)return;
+  if(fin&&how==='discarded'){
+    // Finished on the watch, so it is saved even when the missing scores were never added.
+    const d=liveDoc(),h=fin;keep(whole(d)?d:h.doc,h.t,playersOf());
+  }else if(how&&pub)addEnded(liveDoc(),how,Date.now());
+  rid=null;fin=null;base=null;pub=false;soft.clear();hard.clear();pushLive();
+}
+const scoresOf=d=>{
+  const u=d.setup,ix=ixOf(d),g=sum(ix.map(i=>d.holes[i])),of=a=>ix.map(i=>a[i]);
+  return {holes:of(d.holes),pars:of(u.par),stats:copy(of(d.stats)),gross:g,score:u.nine?g:sum(ix.map(i=>Math.min(d.holes[i],maxOn(i,{par:u.par,si:u.si,rating:u.rating,slope:u.slope}))))};
+};
+// Adds a round finished on the watch to the list.
+function keep(d,t,players){
+  const u=d.setup,r={id:d.id,date:u.date,created:t,courseId:u.courseId,course:u.course,tee:u.tee,...(u.nine?{nine:u.nine}:{rating:u.rating,slope:u.slope}),...scoresOf(d),...(players&&players.length?{players}:{})};
+  if(!okRound(r))return false;
+  rounds.push(r);addEnded(d,'saved',t);saveLocal();render();
+  return stored(r.id);
+}
+// A round finished on the watch. True once it needs nothing more from the watch.
+function takeFinished(d,t){
+  const r=rounds.find(x=>x.id===d.id),e=ended.find(x=>x.id===d.id&&x.how==='saved');
+  if(r){
+    if(e&&ahead(d,e.doc)){   // scores that hadn't arrived when the round was saved here
+      e.doc=mergeDoc(e.doc,d);
+      if(r.holes&&whole(e.doc)){
+        rounds=rounds.filter(x=>x!==r);render();   // its own result must not change the handicap it is adjusted with
+        rounds.push({...clean(r),...scoresOf(e.doc)});saveLocal();render();toast('Round updated with scores from your Apple Watch',false);
+      }
+      pushLive();
+    }
+    return stored(d.id);
+  }
+  if(e||gone.includes(d.id))return true;   // deleted here since
+  if(fin&&fin.id===d.id)return false;
+  if(!whole(d))return true;
+  const L=rid&&play&&play.par&&!fin?liveDoc():null;let ps=null,ok,was=false;
+  if(L&&same(L,d)&&(L.id===d.id||L.created<t)){
+    let m=mergeDoc(L,d);if(!whole(m))m=copy(d);
+    m.id=d.id;setT=-1;useDoc(m);
+    if(mateGaps().length){
+      fin={id:d.id,t,doc:d};saveDraft();refresh();
+      toast('Finished on your Apple Watch. Add the other players’ scores, then save.',false);return false;
+    }
+    ps=playersOf();d=m;was=inRound();
+    if(!(ok=keep(d,t,ps)))return false;
+    dropLive(null);resetForm();clearDraft();if(was)go('rounds');
+  }else ok=keep(d,t);
+  if(ok)toast('Round added from your Apple Watch',false);
+  pushLive();
+  return ok;
+}
+let clashed=null;
+// The round being scored on the watch: merge it, or take it over when nothing is being scored here.
+function takeLive(d){
+  const x=ended.find(x=>x.id===d.id);
+  if(x&&x.how==='saved'){takeFinished(d,x.t);return}
+  // A round cleared here comes back only if the watch had scores this phone never saw.
+  if(x&&!ahead(d,x.doc))return;
+  if(gone.includes(d.id)||rounds.some(r=>r.id===d.id)||fin)return;
+  const mine=play&&play.par?liveDoc():null;
+  if(mine&&same(mine,d)){
+    if(!ahead(d,mine)&&d.id===mine.id&&d.setupT===setT)return;
+    const m=mergeDoc(mine,d);useDoc(m);pub=true;
+    // Scores that came in while nobody was looking move on to the next hole to play.
+    if(away&&holes[cur]!=null&&!oth&&noScore()>=0)cur=noScore();
+    saveDraft();refresh();return;
+  }
+  const scored=d.holes.some(h=>h!=null);
+  if(started()){
+    if(scored&&clashed!==d.id){clashed=d.id;toast(`Your Apple Watch is scoring a different round, at ${d.setup.course}. Finish or clear one and the other shows here.`,false)}
+    return;
+  }
+  if((play||other)&&inRound())return;   // looked at again on the way back to the first screen
+  if(mine&&pub&&!scored&&d.created<born)return;
+  ended=ended.filter(x=>x.id!==d.id);
+  if(rid)dropLive(null);resetForm();
+  setT=-1;useDoc(d);pub=true;at='hole';np=d.setup.players.length;d.setup.players.forEach((n,j)=>mates[j].n=n);
+  cur=Math.max(lo(),noScore());base=snap();
+  saveDraft();if(scr==='home')refresh();
+}
 
 /* ---------- storage (this browser) ---------- */
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(rounds))}catch(e){toast('Could not save in this browser. Is private browsing on?',false)}};
@@ -873,9 +1045,16 @@ $('f').addEventListener('submit',e=>{
   if(!g.length||(byHole()&&noScore()>=0)||(!byHole()&&!$('score').value))return saveRound();
   ask(byHole()?`Missing scores: ${g.map(([n,k])=>`${n}, ${k} hole${k>1?'s':''}`).join('; ')}.`:`No score for ${g.map(x=>x[0]).join(', ')}.`,'Save anyway','Go back',saveRound);
 });
+function playersOf(){
+  const bh=byHole();
+  return team().map((m,j)=>{
+    const h=bh?act().map(i=>m.h[i]):null,sc=bh?(thru(m.h).length?gross(m.h):null):(+m.t||null);
+    return {name:nm(m,j),score:sc,...(h&&sc?{holes:h}:{}),keep:sc!=null||!!m.n.trim()};
+  }).filter(p=>p.keep).map(({keep,...p})=>p);
+}
 async function saveRound(){
   $('err').textContent='';
-  const r={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:$('date').value,created:Date.now()};
+  const r={id:rid||newId(),date:$('date').value,created:Date.now()};
   if(!r.date){$('err').textContent='Pick a date.';return}
   if(byHole()){
     const m=noScore();
@@ -894,22 +1073,18 @@ async function saveRound(){
   }else{$('err').textContent='Pick a course first.';return}
   // The ratings are for 18 holes, so a 9-hole round is saved without them and can't be mistaken for a full one.
   if(nine){r.nine=nine;delete r.rating;delete r.slope}
-  const bh=byHole(),ps=team().map((m,j)=>{
-    const h=bh?act().map(i=>m.h[i]):null,sc=bh?(thru(m.h).length?gross(m.h):null):(+m.t||null);
-    return {name:nm(m,j),score:sc,...(h&&sc?{holes:h}:{}),keep:sc!=null||!!m.n.trim()};
-  }).filter(p=>p.keep).map(({keep,...p})=>p);
+  const ps=playersOf();
   if(ps.length)r.players=ps;
   $('save').disabled=true;
   try{
     await addRound(r);
-    resetForm();clearDraft();go('rounds');toast('Round saved',false);
+    dropLive(stored(r.id)?'saved':null);resetForm();clearDraft();go('rounds');toast('Round saved',false);
   }catch(x){$('err').textContent='Could not save. Try again.';$('save').disabled=false}
 }
 
-mode='local';loadLocal();loadDraft();
+mode='local';loadLocal();loadLive();loadDraft();track();
 history.replaceState(null,'',location.pathname+location.search);
 // In the iPhone app, get the live course list from the website; fall back to the copy bundled in the app.
-const native=!!window.Capacitor?.isNativePlatform?.();
 const SITE='https://cryptococktail.github.io/golf-score-tracker/';
 const getJSON=u=>fetch(u,{cache:'no-cache'}).then(x=>x.ok?x.json():Promise.reject(x.status));
 (native?getJSON(SITE+'courses.json').catch(()=>getJSON('courses.json')):getJSON('courses.json')).then(j=>{
@@ -931,7 +1106,6 @@ $('bDl').addEventListener('click',async()=>{
 });
 $('bCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(backupText());toast('Backup copied. Paste it somewhere safe, like Notes.',false)}catch(e){$('rsT').value=backupText();$('rsT').select();$('rsMsg').textContent='Copying was blocked. The backup is in the box above: select it and copy it yourself.'}});
 $('rsF').addEventListener('change',async e=>{const f=e.target.files[0];if(f){$('rsT').value=await f.text();$('rsMsg').textContent='File loaded. Tap Restore.'}});
-const pos=v=>Number.isFinite(+v)&&+v>0;
 const okRound=r=>r&&typeof r==='object'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&typeof r.course==='string'&&r.course&&pos(r.score)&&(r.nine==null?pos(r.rating)&&pos(r.slope):Object.hasOwn(NINE,r.nine))&&(r.holes==null||(Array.isArray(r.holes)&&r.holes.length===(r.nine?9:18)));
 // Keeps only other players this app can show, with one score per hole.
 function okPlayers(r){
@@ -952,34 +1126,42 @@ $('rsGo').addEventListener('click',()=>{
 render();
 
 /* ---------- rounds from the Apple Watch (iPhone app only) ---------- */
-const watch=native&&window.Capacitor?.Plugins?.WatchRounds;
-const watchSeen=new Set();
+const stored=id=>{try{return JSON.parse(localStorage.getItem(LS)).some(r=>r.id===id)}catch(e){return false}};
 async function pullWatch(){
   let list;try{list=JSON.parse((await watch.pending()).rounds)}catch(e){return}
-  const have=new Set(rounds.map(r=>r.id));let add=0;const got=[];
-  list.sort((a,b)=>(a.created||0)-(b.created||0)).forEach(w=>{
-    if(watchSeen.has(w.id))return;
-    if(!have.has(w.id)){
-      if(!ok18(w.holes)||!ok18(w.pars))return;
-      const {si,...r}=w,p={par:w.pars,si:ok18(si)?si:null,rating:w.rating,slope:w.slope};
-      r.score=sum(r.holes.map((h,i)=>Math.min(h,maxOn(i,p))));
-      if(!okRound(r))return;
-      rounds.push(r);have.add(r.id);add++;render();
-    }
-    got.push(w.id);
-  });
-  if(!got.length)return;
-  saveLocal();
+  const z=()=>Array.from({length:18},()=>KS.map(()=>0));
+  list=list.map(w=>({id:w.id,t:+w.ended||+w.created||Date.now(),
+    // Rounds from the watch app before live sync are a flat list of fields.
+    doc:okDoc(w.live||{id:w.id,created:w.created,setup:{...w,par:w.pars},setupT:1,mt:0,holes:w.holes,stats:w.stats,t:z()})}));
   // The phone keeps its own copy until the round is known to be in storage here.
-  try{const s=new Set(JSON.parse(localStorage.getItem(LS)).map(r=>r.id));if(!got.every(id=>s.has(id)))return}catch(e){return}
-  got.forEach(id=>watchSeen.add(id));
-  if(add)toast(add===1?'Round added from your Apple Watch':add+' rounds added from your Apple Watch',false);
-  setTimeout(()=>watch.imported({ids:got}).catch(()=>{}),1500);
+  const got=list.sort((a,b)=>a.t-b.t).filter(w=>w.doc&&takeFinished(w.doc,w.t)).map(w=>w.id);
+  if(got.length)watch.imported({ids:got}).catch(()=>{});
+}
+// The watch's latest message: its round in progress, and the rounds it ended.
+let peer=null;
+async function pullLive(){
+  try{const e=JSON.parse((await watch.live()).state||'null');if(e&&(!peer||e.rev>peer.rev))peer=e}catch(e){}
+  takePeer();
+}
+function takePeer(){
+  if(!watch||!peer)return;
+  (Array.isArray(peer.ended)?peer.ended:[]).forEach(x=>{
+    const d=x&&okDoc(x.doc);if(!d)return;
+    if(x.how==='saved')takeFinished(d,+x.t||Date.now());
+    else if(rid===x.id&&!fin&&!ahead(liveDoc(),d)){
+      const away=inRound();dropLive(null);resetForm();clearDraft();if(away)go('home');else refresh();
+      toast('Round discarded on your Apple Watch',false);
+    }
+  });
+  const d=okDoc(peer.live);if(d)takeLive(d);
 }
 if(watch){
   addEventListener('watchrounds',pullWatch);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullWatch()});
-  pullWatch();
+  addEventListener('watchlive',pullLive);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){away=true;pushLive()}else pullLive().then(pullWatch)});
+  ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>away=false,true));
+  lastPush=null;pushLive();
+  pullLive().then(pullWatch);
 }
 }
 </script>
