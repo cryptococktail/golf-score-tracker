@@ -4,10 +4,12 @@ A phone-friendly website for logging golf rounds and tracking your handicap inde
 
 - Pick a course from a searchable list and choose your tees
 - Opens on a welcome screen with your rounds played, average score, handicap and last three scores
-- Search for a course, pick your tees, then type a total score on the scorecard
+- Search for a course, then set up the round: tees, 18 holes or just the front or back 9, and up to three other players (names are optional)
+- Type total scores on the scorecard
 - Or score hole by hole, one hole per screen: score, a round drive pad (long, short, left, right, or hit in the middle), putts, and icons for penalties, bunker shots, drops and out of bounds (tap to add one, press and hold to clear)
 - Adjusted gross score (net double bogey), score differentials and a World Handicap System index, with a trend chart
 - Per-round stats (putts, fairways, greens in regulation, scrambling) and averages over your last 5 rounds
+- Other players get a score per hole, or a total. Putts, drives, penalties, stats and the handicap are yours only
 - Installs to the iPhone or Android Home Screen and keeps working with a weak signal on the course
 
 It is a plain static site: no build step, no server, no accounts.
@@ -32,6 +34,13 @@ That means:
 - Use **Backup → Download backup** (or **Copy backup**) now and then, and **Restore** to move rounds to a new phone or browser. Restoring adds rounds and skips any already there.
 
 A round in progress is also kept in the browser until you save it.
+
+### Saved round format
+
+A saved round has `holes`, `pars` and `stats` with 18 entries each, or none of them when only a total was typed. Two fields are optional:
+
+- `nine`: `"front"` or `"back"`. The arrays then have 9 entries, and `rating` and `slope` are left out because the course ratings are for 18 holes.
+- `players`: other players, each with `name`, `score` (a total, or `null`) and, if scored hole by hole, `holes` (`null` for a hole with no score).
 
 ## Adding or fixing a course
 
@@ -104,6 +113,7 @@ What changes in the app:
 
 `ios/App/GolfWatch` is a native SwiftUI watch app (watchOS 10 or later), embedded in the iPhone app. It scores a round hole by hole, with or without the iPhone nearby, and keeps it on the watch until the iPhone confirms it has it. The iPhone app then works out the adjusted score and adds the round to the list.
 
+- The watch scores 18 holes for one player. It has no 9-hole rounds and no other players.
 - The scoring rules are in `GolfWatch/Models.swift` and in `index.html`. Change both together.
 - Watch to iPhone delivery doesn't work in the simulators, so test it on a real watch and iPhone.
 - If you change the bundle identifier, change it for the **GolfWatch** target too (`<your id>.watchkitapp`), along with its companion app identifier.
@@ -152,7 +162,7 @@ Then open http://localhost:8000.
 - Score differential = (113 ÷ slope) × (adjusted gross score − course rating), rounded to one decimal.
 - Index = average of the lowest differentials among the most recent 20, per the WHS table (lowest 1 of 3 with −2.0, … lowest 8 of 20), capped at 54.0.
 - Adjusted gross score caps each hole at net double bogey (par + 2 + strokes received, from the current index and the hole's stroke index); with no index yet, par + 5.
-- 18-hole rounds only. The playing-conditions calculation (PCC) is not applied.
+- 18-hole rounds only. 9-hole rounds are saved and listed, but left out of the handicap, average, best score and stats: `courses.json` has no 9-hole ratings, and the World Handicap System needs them, plus an expected score for the other nine. The playing-conditions calculation (PCC) is not applied.
 
 ## Possible next step
 
