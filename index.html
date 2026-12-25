@@ -110,9 +110,12 @@ label,.lab{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .ph b{display:block;font-size:clamp(30px,5.6dvh,46px);line-height:1.1;font-weight:800}.ph span{font-size:17px;opacity:.85}
 .pc{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;align-items:center}
 #s-hole .pc button{min-height:clamp(64px,10dvh,84px);font-size:40px;font-weight:600;border-radius:14px}
-#hs{text-align:center;font-size:clamp(70px,13dvh,116px);font-weight:800;line-height:1}
+#hs{text-align:center;font-size:clamp(70px,12dvh,116px);font-weight:800;line-height:1}
 #hs.na{opacity:.4}
-#thru{margin:0;font-size:15px;opacity:.9;text-align:center;min-height:21px}
+/* running score for the round, boxed like a scorecard; fixed size so it never moves */
+#thru{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);grid-template-rows:30px;align-items:center;gap:12px;height:30px;font-size:15px;line-height:1.1}
+#tg{text-align:right}
+#tp{background:#fff;color:#10231a;border-radius:4px;height:30px;line-height:30px;text-align:center;font-size:20px;font-weight:800}
 .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pn button{min-height:56px;font-size:18px}
 #s-hole #parB{background:var(--flag);color:#10231a;grid-column:1/-1;min-height:52px}
@@ -263,7 +266,7 @@ dialog div{display:grid;gap:8px}
     <div id="warn" role="alert" hidden><span id="wmsg"></span><button type="button" id="wx" aria-label="Dismiss message">×</button></div>
     <div class="ph"><b id="hn">Hole 1</b><span id="hm"></span></div>
     <div class="pc"><button type="button" id="minus" aria-label="One less">−</button><output id="hs" aria-live="polite">–</output><button type="button" id="plus" aria-label="One more">+</button></div>
-    <p id="thru"></p>
+    <div id="thru"><span id="tg"></span><b id="tp" role="img"></b><span id="tr"></span></div>
     <div class="dr"><span id="drL">Drive</span><div class="dpad" id="dpad" role="group" aria-labelledby="drL"><button type="button" class="wu" data-f="O" aria-pressed="false"><span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 6.5 6 2l4.5 4.5"/></svg>Long</span></button><button type="button" class="wl" data-f="L" aria-pressed="false"><span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 6.5 6 2l4.5 4.5"/></svg>Left</span></button><button type="button" class="hit" data-f="H" aria-pressed="false" id="hit">Hit</button><button type="button" class="wr" data-f="R" aria-pressed="false"><span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 6.5 6 2l4.5 4.5"/></svg>Right</span></button><button type="button" class="wd" data-f="S" aria-pressed="false"><span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 6.5 6 2l4.5 4.5"/></svg>Short</span></button></div></div>
     <div class="st" id="stats"></div>
     <div class="pg"><div class="pens" id="pens">
@@ -544,7 +547,11 @@ function renderPlay(){
   $('prog').textContent=play.name+' · '+play.tee;
   $('prev').disabled=cur===0;$('next').textContent=cur===17?'Finish':'Next ›';
   const t=tally();
-  $('thru').textContent=v!=null&&v>maxOn(cur)?`Counts as ${maxOn(cur)} for your handicap`:t.n?`Gross ${t.g} · ${t.tp} to par · ${t.n} of 18`:`Max score for handicap on this hole: ${maxOn(cur)}`;
+  const over=v!=null&&v>maxOn(cur),d=parseInt(t.tp)||0;
+  $('tg').textContent='Gross '+(t.n?t.g:'–');
+  $('tp').textContent=t.n?t.tp.replace('-','−'):'–';
+  $('tp').setAttribute('aria-label',!t.n?'No running score yet':d?`${Math.abs(d)} ${d<0?'under':'over'} par for the round so far`:'Even par for the round so far');
+  $('tr').textContent=over?`Counts as ${maxOn(cur)} for handicap`:t.n?`${t.n} of 18`:`Max ${maxOn(cur)} for handicap`;
   renderStats();
   if(warnC&&warnC())clearWarn();
 }
