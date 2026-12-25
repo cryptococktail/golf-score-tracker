@@ -105,6 +105,10 @@ label,.lab{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .seg small{display:block;font-size:12px;font-weight:400;opacity:.85}
 .seg button[aria-pressed=true]{background:var(--btn);color:#fff;border-color:var(--btn)}
 #names{display:grid;gap:6px}
+#teeInfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px}
+#teeInfo div{background:var(--card);border-radius:10px;padding:8px 4px;text-align:center}
+#teeInfo b{display:block;font-size:22px;font-weight:800;line-height:1.15}
+#teeInfo span{display:block;font-size:12px;line-height:1.2;color:var(--mute)}
 #s-setup .err{color:light-dark(#b3261e,#ffb3a7);font-size:14px;font-weight:600;margin:0}
 /* scorecard with other players: each hole is one column, with a name column first */
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
@@ -252,7 +256,7 @@ dialog div{display:grid;gap:8px}
 /* small phones */
 @media(max-height:820px){.pn{grid-template-columns:1fr 1.4fr 1fr}#s-hole #parB{grid-column:2;grid-row:1}#s-hole .pn button{min-height:52px}}
 @media(max-height:700px){.nine.multi>*{--rh:22px;min-height:0}#names{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.body:has(.multi) #hint{display:none}.body{gap:8px;padding-top:8px}.hero{min-height:110px}.hero p{margin-bottom:18px}#cl button{min-height:54px;padding:5px 10px;font-size:14px}.nine button,.nine div{min-height:54px}.pri,.sec{min-height:46px}#cn,#sn{font-size:20px}#s-hole .body{gap:7px}.pn button{min-height:50px}#s-hole #parB{min-height:46px}#s-hole .pc button{min-height:60px}}
-@media(max-height:600px){.sum{gap:6px}.tiles div{padding:6px}.tiles b{font-size:24px}#l3 li{padding:4px 0}.hero{min-height:92px}.hero h1{margin-top:8px;font-size:32px}.hero p{font-size:15px;margin-bottom:12px}#cl{gap:5px}#cl button{min-height:46px;font-size:13px}#cl small{display:none}.nine button,.nine div{min-height:46px;font-size:16px}#f .body{gap:6px}#f .hint{font-size:12px}#s-setup .body{gap:8px}.fs{gap:4px}.fs>b{font-size:14px}#names{gap:4px}.nine.multi>*{--rh:18px;font-size:14px;min-height:0;padding:2px 0}#cn,#cInfo{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#entry.multi{gap:4px}#tots .lab b{font-size:20px;line-height:22px}input{height:42px}.ph b{display:inline;font-size:24px;margin-right:8px}#hs{font-size:58px}.pn button{min-height:44px}#s-hole .add{min-height:58px;padding:3px 1px;gap:1px}.add svg{width:26px;height:26px}.add b{top:2px;right:2px;min-width:18px;padding:0 3px;font-size:13px;line-height:18px}.pg p{display:none}.agg div{padding:4px 8px}#chart{min-height:100px;flex-basis:100px}}
+@media(max-height:600px){.sum{gap:6px}.tiles div{padding:6px}.tiles b{font-size:24px}#l3 li{padding:4px 0}.hero{min-height:92px}.hero h1{margin-top:8px;font-size:32px}.hero p{font-size:15px;margin-bottom:12px}#cl{gap:5px}#cl button{min-height:46px;font-size:13px}#cl small{display:none}.nine button,.nine div{min-height:46px;font-size:16px}#f .body{gap:6px}#f .hint{font-size:12px}#s-setup .body{gap:6px}#teeInfo{margin:0}#teeInfo div{padding:4px}#teeInfo b{font-size:18px}.fs{gap:4px}.fs>b{font-size:14px}#names{gap:4px}.nine.multi>*{--rh:18px;font-size:14px;min-height:0;padding:2px 0}#cn,#cInfo{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#entry.multi{gap:4px}#tots .lab b{font-size:20px;line-height:22px}input{height:42px}.ph b{display:inline;font-size:24px;margin-right:8px}#hs{font-size:58px}.pn button{min-height:44px}#s-hole .add{min-height:58px;padding:3px 1px;gap:1px}.add svg{width:26px;height:26px}.add b{top:2px;right:2px;min-width:18px;padding:0 3px;font-size:13px;line-height:18px}.pg p{display:none}.agg div{padding:4px 8px}#chart{min-height:100px;flex-basis:100px}}
 @media(max-width:350px){#s-hole #next{font-size:16px}.chips button{padding:0 9px;font-size:14px}.st .ctl button{min-width:32px}.nine small{font-size:10px}}
 #cl small::first-letter{text-transform:uppercase}
 .body:has(#err:not(:empty)) #hint{display:none}
@@ -288,7 +292,7 @@ dialog div{display:grid;gap:8px}
       <label class="rs">Course rating<input id="rating" type="number" inputmode="decimal" step="0.1" min="55" max="80" placeholder="72.0"></label>
       <label class="rs">Slope<input id="slope" type="number" inputmode="numeric" min="55" max="155" placeholder="113"></label>
     </div>
-    <div class="fs" id="teeW" role="group" aria-labelledby="teeH"><b id="teeH">Tees</b><div id="tees" class="chips"></div><p id="teeInfo" class="hint"></p></div>
+    <div class="fs" id="teeW" role="group" aria-labelledby="teeH"><b id="teeH">Tees</b><div id="tees" class="chips"></div><div id="teeInfo"><div><b id="tiR"></b><span>Rating</span></div><div><b id="tiS"></b><span>Slope</span></div><div><b id="tiY"></b><span>Yards</span></div></div></div>
     <div class="fs" role="group" aria-labelledby="ninH"><b id="ninH">Holes</b><div id="nin" class="seg"></div></div>
     <div class="fs" role="group" aria-labelledby="plH"><b id="plH">Players</b><div id="pls" class="seg"><button type="button" data-n="0">Just me</button><button type="button" data-n="1" aria-label="2 players">2</button><button type="button" data-n="2" aria-label="3 players">3</button><button type="button" data-n="3" aria-label="4 players">4</button></div>
       <div id="names"><input data-m="0" aria-label="Name of player 2" placeholder="Player 2" maxlength="20" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"><input data-m="1" aria-label="Name of player 3" placeholder="Player 3" maxlength="20" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"><input data-m="2" aria-label="Name of player 4" placeholder="Player 4" maxlength="20" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"></div>
@@ -588,7 +592,10 @@ function setupUI(){
   $('manW').querySelectorAll('.rs').forEach(l=>{l.hidden=!!nine;l.firstElementChild.disabled=!!nine||!other});
   $('teeW').hidden=other;
   $('tees').innerHTML=(sel?sel.tees:play?[{name:play.tee}]:[]).map((t,i)=>`<button type="button" data-t="${i}" aria-pressed="${!!play&&t.name===play.tee}">${esc(t.name)}</button>`).join('');
-  $('teeInfo').textContent=play?`Rating ${play.rating} · Slope ${play.slope}`+(yds?` · ${sum(yds).toLocaleString()} yds`:''):'Choose your tees to start.';
+  $('teeH').textContent=play?'Tees':'Choose your tees';
+  $('tiR').textContent=play?play.rating.toFixed(1):'–';
+  $('tiS').textContent=play?play.slope:'–';
+  $('tiY').textContent=yds?sum(yds).toLocaleString():'–';
   $('nin').innerHTML=[['','18 holes',0,18],['front','Front 9',0,9],['back','Back 9',9,18]].map(([v,l,a,b])=>`<button type="button" data-v="${v}" aria-pressed="${(nine||'')===v}">${l}${par?`<small>Par ${sum(par.slice(a,b))}</small>`:''}</button>`).join('');
   $('pls').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===np));
   $('names').hidden=!np;
