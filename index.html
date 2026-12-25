@@ -110,12 +110,12 @@ label,.lab{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .ph b{display:block;font-size:clamp(30px,5.6dvh,46px);line-height:1.1;font-weight:800}.ph span{font-size:17px;opacity:.85}
 .pc{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;align-items:center}
 #s-hole .pc button{min-height:clamp(64px,10dvh,84px);font-size:40px;font-weight:600;border-radius:14px}
-#hs{text-align:center;font-size:clamp(70px,12dvh,116px);font-weight:800;line-height:1}
+#hs{text-align:center;font-size:clamp(70px,12dvh,116px);font-weight:800;line-height:.86}
 #hs.na{opacity:.4}
 /* running score for the round, boxed like a scorecard; fixed size so it never moves */
-#thru{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);grid-template-rows:30px;align-items:center;gap:12px;height:30px;font-size:15px;line-height:1.1}
+#thru{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);grid-template-rows:42px;align-items:center;gap:12px;height:42px;font-size:15px;line-height:1.1}
 #tg{text-align:right}
-#tp{background:#fff;color:#10231a;border-radius:4px;height:30px;line-height:30px;text-align:center;font-size:20px;font-weight:800}
+#tp{background:#fff;color:#10231a;border-radius:4px;height:42px;display:grid;place-content:center;line-height:1;white-space:nowrap;font-weight:800}
 .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pn button{min-height:56px;font-size:18px}
 #s-hole #parB{background:var(--flag);color:#10231a;grid-column:1/-1;min-height:52px}
@@ -537,6 +537,18 @@ function tally(){
   const done=holes.map((h,i)=>[h,i]).filter(x=>x[0]!=null),g=sum(done.map(x=>x[0])),d=g-sum(done.map(x=>play.par[x[1]]));
   return {n:done.length,g,tp:d===0?'E':d>0?'+'+d:String(d),adj:sum(holes.map((h,i)=>h==null?0:Math.min(h,maxOn(i))))};
 }
+// Centers the drawn shape of the number, not its text line: signs and digits have uneven space around them.
+const ink=document.createElement('canvas').getContext('2d');
+function boxText(s){
+  const b=$('tp'),px=s.length<3?24:s.length<4?19:14;
+  b.innerHTML='<span></span>';const e=b.firstChild;e.textContent=s;b.style.fontSize=px+'px';
+  ink.font=`800 ${px}px ${getComputedStyle(b).fontFamily}`;
+  const m=ink.measureText(s),dx=(m.width-m.actualBoundingBoxRight+m.actualBoundingBoxLeft)/2;
+  // Center on the height of a digit, so every score sits at the same level.
+  const d=s==='–'?m:ink.measureText('0'),dy=(d.actualBoundingBoxAscent-d.actualBoundingBoxDescent-d.fontBoundingBoxAscent+d.fontBoundingBoxDescent)/2;
+  e.style.transform=`translate(${dx}px,${dy}px)`;
+}
+document.fonts?.ready.then(()=>{if(scr==='hole')renderPlay()});
 function renderPlay(){
   if(!play||!play.par||!holes||scr!=='hole')return;
   const p=play.par[cur],v=holes[cur];
@@ -549,7 +561,7 @@ function renderPlay(){
   const t=tally();
   const over=v!=null&&v>maxOn(cur),d=parseInt(t.tp)||0;
   $('tg').textContent='Gross '+(t.n?t.g:'–');
-  $('tp').textContent=t.n?t.tp.replace('-','−'):'–';
+  boxText(t.n?t.tp.replace('-','−'):'–');
   $('tp').setAttribute('aria-label',!t.n?'No running score yet':d?`${Math.abs(d)} ${d<0?'under':'over'} par for the round so far`:'Even par for the round so far');
   $('tr').textContent=over?`Counts as ${maxOn(cur)} for handicap`:t.n?`${t.n} of 18`:`Max ${maxOn(cur)} for handicap`;
   renderStats();
