@@ -3,8 +3,9 @@
 A phone-friendly website for logging golf rounds and tracking your handicap index.
 
 - Pick a course from a searchable list and choose your tees
-- Score one hole per screen: score, putts, drive, bunker shots, penalty strokes and drops
-- Or use the basic scorecard view, or enter a total only
+- Opens on a welcome screen with your rounds played, average score, handicap and last three scores
+- Search for a course, pick your tees, then type a total score on the scorecard
+- Or score hole by hole, one hole per screen: score, putts, drive, bunker shots, penalty strokes and drops
 - Adjusted gross score (net double bogey), score differentials and a World Handicap System index, with a trend chart
 - Per-round stats (putts, fairways, greens in regulation, scrambling) and averages over your last 5 rounds
 - Installs to the iPhone or Android Home Screen and keeps working with a weak signal on the course
