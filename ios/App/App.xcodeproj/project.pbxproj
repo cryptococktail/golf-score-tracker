@@ -19,6 +19,7 @@
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
 		60FA7C400000000000000001 /* GolfWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FA7C400000000000000002 /* GolfWatchApp.swift */; };
 		60FA7C400000000000000003 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FA7C400000000000000004 /* Models.swift */; };
+		60FA7C400000000000000031 /* LiveSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FA7C400000000000000032 /* LiveSync.swift */; };
 		60FA7C400000000000000005 /* RoundStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FA7C400000000000000006 /* RoundStore.swift */; };
 		60FA7C400000000000000007 /* CourseList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FA7C400000000000000008 /* CourseList.swift */; };
 		60FA7C400000000000000009 /* ScoringView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FA7C40000000000000000A /* ScoringView.swift */; };
@@ -66,6 +67,7 @@
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		60FA7C400000000000000002 /* GolfWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GolfWatchApp.swift; sourceTree = "<group>"; };
 		60FA7C400000000000000004 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		60FA7C400000000000000032 /* LiveSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveSync.swift; sourceTree = "<group>"; };
 		60FA7C400000000000000006 /* RoundStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundStore.swift; sourceTree = "<group>"; };
 		60FA7C400000000000000008 /* CourseList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseList.swift; sourceTree = "<group>"; };
 		60FA7C40000000000000000A /* ScoringView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoringView.swift; sourceTree = "<group>"; };
@@ -135,6 +137,7 @@
 			children = (
 				60FA7C400000000000000002 /* GolfWatchApp.swift */,
 				60FA7C400000000000000004 /* Models.swift */,
+				60FA7C400000000000000032 /* LiveSync.swift */,
 				60FA7C400000000000000006 /* RoundStore.swift */,
 				60FA7C400000000000000008 /* CourseList.swift */,
 				60FA7C40000000000000000A /* ScoringView.swift */,
@@ -267,6 +270,7 @@
 			files = (
 				60FA7C400000000000000001 /* GolfWatchApp.swift in Sources */,
 				60FA7C400000000000000003 /* Models.swift in Sources */,
+				60FA7C400000000000000031 /* LiveSync.swift in Sources */,
 				60FA7C400000000000000005 /* RoundStore.swift in Sources */,
 				60FA7C400000000000000007 /* CourseList.swift in Sources */,
 				60FA7C400000000000000009 /* ScoringView.swift in Sources */,

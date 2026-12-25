@@ -12,8 +12,10 @@ struct GolfWatchApp: App {
             }
             .environmentObject(store)
             .tint(.fairway)
+            .alert(store.notice == .saved ? "Round saved on your iPhone" : "Round cleared on your iPhone",
+                   isPresented: Binding(get: { store.notice != nil }, set: { if !$0 { store.notice = nil } })) { Button("OK") {} }
             .task { await store.refreshCourses() }
-            .onChange(of: phase) { _, now in if now == .active { store.sendWaiting() } }
+            .onChange(of: phase) { _, now in store.active(now == .active) }
         }
     }
 }

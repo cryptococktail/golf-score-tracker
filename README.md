@@ -113,7 +113,9 @@ What changes in the app:
 
 `ios/App/GolfWatch` is a native SwiftUI watch app (watchOS 10 or later), embedded in the iPhone app. It scores a round hole by hole, with or without the iPhone nearby, and keeps it on the watch until the iPhone confirms it has it. The iPhone app then works out the adjusted score and adds the round to the list.
 
-- The watch scores 18 holes for one player. It has no 9-hole rounds and no other players.
+- A round in progress is shared live, both ways. Each score and stat carries the time it was last changed, and the newest change to each one wins, so both devices can score while out of reach and catch up later. The rules are in `GolfWatch/LiveSync.swift` and in the "live round" part of `index.html`. Change both together.
+- Live updates need both apps open. Otherwise a device catches up when its app is next opened. A round can be finished on either device and is saved once.
+- Nine-hole rounds and other players are set up on the iPhone. The watch follows the front or back 9, and the other players' scores stay on the iPhone. If some are missing when the watch finishes, the iPhone asks for them before saving.
 - The scoring rules are in `GolfWatch/Models.swift` and in `index.html`. Change both together.
 - Watch to iPhone delivery doesn't work in the simulators, so test it on a real watch and iPhone.
 - If you change the bundle identifier, change it for the **GolfWatch** target too (`<your id>.watchkitapp`), along with its companion app identifier.
