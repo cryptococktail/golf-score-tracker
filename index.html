@@ -110,9 +110,12 @@ label,.lab{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .ph b{display:block;font-size:clamp(30px,5.6dvh,46px);line-height:1.1;font-weight:800}.ph span{font-size:17px;opacity:.85}
 .pc{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;align-items:center}
 #s-hole .pc button{min-height:clamp(64px,10dvh,84px);font-size:40px;font-weight:600;border-radius:14px}
-#hs{text-align:center;font-size:clamp(70px,13dvh,116px);font-weight:800;line-height:1}
+#hs{text-align:center;font-size:clamp(70px,12dvh,116px);font-weight:800;line-height:1}
 #hs.na{opacity:.4}
-#thru{margin:0;font-size:15px;opacity:.9;text-align:center;min-height:21px}
+/* running score for the round, boxed like a scorecard; fixed size so it never moves */
+#thru{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);grid-template-rows:30px;align-items:center;gap:12px;height:30px;font-size:15px;line-height:1.1}
+#tg{text-align:right}
+#tp{background:#fff;color:#10231a;border-radius:4px;height:30px;line-height:30px;text-align:center;font-size:20px;font-weight:800}
 .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pn button{min-height:56px;font-size:18px}
 #s-hole #parB{background:var(--flag);color:#10231a;grid-column:1/-1;min-height:52px}
@@ -123,8 +126,41 @@ label,.lab{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .st .ctl button{min-width:38px;font-size:20px;padding:0}
 .st .wide .ctl{gap:4px}.st .wide .ctl button{min-width:52px}
 .st .ctl b{min-width:1.6ch;text-align:center;font-size:20px;font-weight:800}
-.st .wide.fw .ctl button{font-size:14px;padding:0 9px;min-width:0}
-#s-hole .fw button[aria-pressed=true]{background:var(--flag);color:#10231a}
+/* drive pad: four wedges cut from one circle, with the hit button in the middle */
+.dr{position:relative;display:grid;justify-items:center}
+.dr>span{position:absolute;left:12px;top:0;font-size:16px;font-weight:600}
+.dpad{--d:clamp(136px,21dvh,176px);position:relative;width:var(--d);height:var(--d);border-radius:50%;overflow:hidden}
+#s-hole .dpad button{position:absolute;padding:0;min-height:0;-webkit-tap-highlight-color:transparent;font-size:12px;font-weight:600;line-height:1.1}
+#s-hole .dpad [class^=w]{inset:0;border-radius:0;background:rgb(255 255 255/.16)}
+.wu{clip-path:polygon(1.5% 0,98.5% 0,50% 48.5%)}.wd{clip-path:polygon(1.5% 100%,98.5% 100%,50% 51.5%)}
+.wl{clip-path:polygon(0 1.5%,0 98.5%,48.5% 50%)}.wr{clip-path:polygon(100% 1.5%,100% 98.5%,51.5% 50%)}
+.dpad span{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px}
+.wu span{top:6%;inset-inline:0}.wd span{bottom:6%;inset-inline:0;flex-direction:column-reverse}
+.wl span,.wr span{top:50%;width:29%;transform:translateY(-50%)}.wl span{left:1%}.wr span{right:1%}
+.dpad svg{width:14px;height:9px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wd svg{rotate:180deg}.wl svg{rotate:-90deg}.wr svg{rotate:90deg}
+#s-hole .dpad .hit{z-index:1;inset:30%;border-radius:50%;background:#3d6d56;box-shadow:0 0 0 3px var(--fw);font-size:13px;font-weight:800;letter-spacing:-.02em}
+#s-hole .dpad button:active{background:#6d9180}
+#s-hole .dpad button[aria-pressed=true]{background:var(--flag);color:#10231a}
+#s-hole .dpad [class^=w]:focus-visible{outline:0;text-decoration:underline 2px;background:#6d9180}
+#s-hole .dpad .hit:focus-visible{outline-offset:-4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#s-hole{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pg p{margin:4px 0 0;font-size:13px;opacity:.85;text-align:center}
+.tp{position:relative}
+#s-hole .add{width:100%;height:100%;min-height:68px;padding:6px 1px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;-webkit-tap-highlight-color:transparent;font-size:12px;letter-spacing:-.02em;font-weight:600;line-height:1.1}
+.add svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.add .fl{fill:currentColor;stroke:none}
+.add span{margin:auto 0}
+.add b{position:absolute;top:4px;right:4px;min-width:22px;padding:0 5px;border-radius:11px;background:var(--flag);color:#10231a;font-size:15px;line-height:22px;font-weight:800}
+.add b:empty{display:none}
+#s-hole .on .add{background:rgb(255 255 255/.24)}
+#s-hole .add:active{background:rgb(255 255 255/.36)}
+/* Always there for VoiceOver and keyboards; seen and tappable only after a press and hold (or when focused). */
+#s-hole .clr{position:absolute;inset:0;width:100%;min-height:0;padding:0;background:#fdecea;color:#8a1c14;font-size:15px;opacity:0;pointer-events:none}
+#s-hole .armed .clr,#s-hole .clr:focus-visible{opacity:1;pointer-events:auto}
+.clr i{display:block;font-style:normal;font-size:26px;line-height:.9;font-weight:400}
 .gir{background:var(--flag);color:#10231a;border-radius:6px;padding:0 6px;font-size:13px;font-weight:800;margin-left:6px}
 #warn{position:absolute;z-index:3;top:0;left:var(--sx);right:var(--sx);display:flex;gap:6px;align-items:start;background:#fdecea;color:#8a1c14;border:2px solid #e5483b;border-radius:14px;padding:10px 4px 10px 14px;font-size:15px;font-weight:600;line-height:1.35}
 #wmsg{flex:1;padding-top:2px}
@@ -170,9 +206,10 @@ dialog::backdrop{background:rgb(0 0 0/.5)}
 dialog p{margin:0 0 16px;font-size:17px}
 dialog div{display:grid;gap:8px}
 /* small phones */
+@media(max-height:820px){.pn{grid-template-columns:1fr 1.4fr 1fr}#s-hole #parB{grid-column:2;grid-row:1}#s-hole .pn button{min-height:52px}}
 @media(max-height:700px){.body{gap:8px;padding-top:8px}.hero{min-height:110px}.hero p{margin-bottom:18px}#cl button{min-height:54px;padding:5px 10px;font-size:14px}.nine button,.nine div{min-height:54px}.pri,.sec{min-height:46px}#cn{font-size:20px}#s-hole .body{gap:7px}.pn button{min-height:50px}#s-hole #parB{min-height:46px}#s-hole .pc button{min-height:60px}}
-@media(max-height:600px){.sum{gap:6px}.tiles div{padding:6px}.tiles b{font-size:24px}#l3 li{padding:4px 0}.hero{min-height:92px}.hero h1{margin-top:8px;font-size:32px}.hero p{font-size:15px;margin-bottom:12px}#cl{gap:5px}#cl button{min-height:46px;font-size:13px}#cl small{display:none}.nine button,.nine div{min-height:46px;font-size:16px}#f .body{gap:6px}#f .hint{font-size:12px}input{height:42px}.ph b{display:inline;font-size:24px;margin-right:8px}#hs{font-size:58px}.pn button{min-height:44px}.agg div{padding:4px 8px}#chart{min-height:100px;flex-basis:100px}}
-@media(max-width:350px){.chips button{padding:0 9px;font-size:14px}.st .ctl button{min-width:32px}.nine small{font-size:10px}.st .wide.fw .ctl button{padding:0 6px;font-size:13px}}
+@media(max-height:600px){.sum{gap:6px}.tiles div{padding:6px}.tiles b{font-size:24px}#l3 li{padding:4px 0}.hero{min-height:92px}.hero h1{margin-top:8px;font-size:32px}.hero p{font-size:15px;margin-bottom:12px}#cl{gap:5px}#cl button{min-height:46px;font-size:13px}#cl small{display:none}.nine button,.nine div{min-height:46px;font-size:16px}#f .body{gap:6px}#f .hint{font-size:12px}input{height:42px}.ph b{display:inline;font-size:24px;margin-right:8px}#hs{font-size:58px}.pn button{min-height:44px}#s-hole .add{min-height:58px;padding:3px 1px;gap:1px}.add svg{width:26px;height:26px}.add b{top:2px;right:2px;min-width:18px;padding:0 3px;font-size:13px;line-height:18px}.pg p{display:none}.agg div{padding:4px 8px}#chart{min-height:100px;flex-basis:100px}}
+@media(max-width:350px){.chips button{padding:0 9px;font-size:14px}.st .ctl button{min-width:32px}.nine small{font-size:10px}}
 #cl small::first-letter{text-transform:uppercase}
 .body:has(#err:not(:empty)) #hint{display:none}
 </style>
@@ -229,8 +266,15 @@ dialog div{display:grid;gap:8px}
     <div id="warn" role="alert" hidden><span id="wmsg"></span><button type="button" id="wx" aria-label="Dismiss message">×</button></div>
     <div class="ph"><b id="hn">Hole 1</b><span id="hm"></span></div>
     <div class="pc"><button type="button" id="minus" aria-label="One less">−</button><output id="hs" aria-live="polite">–</output><button type="button" id="plus" aria-label="One more">+</button></div>
-    <p id="thru"></p>
+    <div id="thru"><span id="tg"></span><b id="tp" role="img"></b><span id="tr"></span></div>
+    <div class="dr"><span id="drL">Drive</span><div class="dpad" id="dpad" role="group" aria-labelledby="drL"><button type="button" class="wu" data-f="O" aria-pressed="false"><span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 6.5 6 2l4.5 4.5"/></svg>Long</span></button><button type="button" class="wl" data-f="L" aria-pressed="false"><span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 6.5 6 2l4.5 4.5"/></svg>Left</span></button><button type="button" class="hit" data-f="H" aria-pressed="false" id="hit">Hit</button><button type="button" class="wr" data-f="R" aria-pressed="false"><span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 6.5 6 2l4.5 4.5"/></svg>Right</span></button><button type="button" class="wd" data-f="S" aria-pressed="false"><span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 6.5 6 2l4.5 4.5"/></svg>Short</span></button></div></div>
     <div class="st" id="stats"></div>
+    <div class="pg"><div class="pens" id="pens">
+      <div class="tp" data-t="pen"><button type="button" class="add"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 28.5 26.5H3.5Z"/><path d="M16 13v5.5"/><circle cx="16" cy="22.6" r="1.5" class="fl"/></svg><span>Penalty</span><b></b></button><button type="button" class="clr" hidden><i aria-hidden="true">×</i>Clear</button></div>
+      <div class="tp" data-t="sand"><button type="button" class="add"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 17c6 0 6 5 14 5s8-5 14-5v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3Z" class="fl"/><circle cx="16" cy="14.5" r="4" class="fl"/></svg><span>Bunker</span><b></b></button><button type="button" class="clr" hidden><i aria-hidden="true">×</i>Clear</button></div>
+      <div class="tp" data-t="drop"><button type="button" class="add"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5v11M11.5 10.5 16 15l4.5-4.5"/><circle cx="16" cy="22.5" r="3.6" class="fl"/><path d="M4 28.500h24"/></svg><span>Drop</span><b></b></button><button type="button" class="clr" hidden><i aria-hidden="true">×</i>Clear</button></div>
+      <div class="tp" data-t="ob"><button type="button" class="add"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V8l2.5-4L9 8v19ZM14 27V8l2.5-4L19 8v19Z" class="fl"/><circle cx="26" cy="23" r="3.6" class="fl"/><path d="M2 28.5h28"/></svg><span>Out of bounds</span><b></b></button><button type="button" class="clr" hidden><i aria-hidden="true">×</i>Clear</button></div>
+    </div><p aria-hidden="true">Tap to add one. Hold to clear.</p><span id="say" class="vh" role="status"></span></div>
     <div class="pn"><button type="button" id="parB">Par</button><button type="button" id="prev">‹ Prev</button><button type="button" id="next">Next ›</button></div>
   </div>
 </section>
@@ -287,7 +331,7 @@ const sum=a=>a.reduce((s,x)=>s+(+x||0),0);
 const LS='golf-rounds-v1',DR='golf-draft-v1';
 let courseErr=false,rounds=[],courses=[],last=null,mode=null,curIdx=null;
 // form state
-const blank=()=>({p:null,f:null,pen:0,drop:0,sand:0});
+const blank=()=>({p:null,f:null,pen:0,drop:0,sand:0,ob:0});
 let stats=null,sel=null,other=false,play=null,holes=null,cur=0;
 
 // WHS: lowest differentials used and adjustment, by number of rounds
@@ -307,14 +351,15 @@ function compute(){
 
 function summ(r){
   const st=r.stats,pr=r.pars;if(!Array.isArray(st)||st.length!==18||!Array.isArray(pr))return null;
-  const o={putts:0,pk:0,fir:0,fe:0,gir:0,ge:0,pen:0,drop:0,sand:0,scr:0,se:0};
+  const o={putts:0,pk:0,fir:0,fe:0,gir:0,ge:0,pen:0,drop:0,sand:0,ob:0,gt:0,scr:0,se:0};
   st.forEach((x,i)=>{x=x||{};const par=+pr[i],sc=+r.holes[i];
     if(x.p!=null){o.putts+=+x.p;o.pk++;o.ge++;const g=isGir(sc,+x.p,par);if(g)o.gir++;else{o.se++;if(sc<=par)o.scr++}}
-    if(par>3&&x.f){o.fe++;if(x.f==='H')o.fir++}
-    o.pen+=+x.pen||0;o.drop+=+x.drop||0;o.sand+=+x.sand||0});
+    // A green hit off the tee isn't a fairway hit or a miss, so it's counted on its own.
+    if(teeGreen(x,sc))o.gt++;else if(par>3&&x.f){o.fe++;if(x.f==='H')o.fir++}
+    o.pen+=+x.pen||0;o.drop+=+x.drop||0;o.sand+=+x.sand||0;o.ob+=+x.ob||0});
   return o;
 }
-function statLine(o){return [o.pk?`${o.putts} putts`:'',o.fe?`fairways ${o.fir}/${o.fe}`:'',o.ge?`GIR ${o.gir}/${o.ge}`:'',o.se?`scrambling ${o.scr}/${o.se}`:'',o.sand?`${o.sand} bunker`:'',o.pen?`${o.pen} penalty`:'',o.drop?`${o.drop} drop${o.drop>1?'s':''}`:''].filter(Boolean).join(' · ')}
+function statLine(o){return [o.pk?`${o.putts} putts`:'',o.fe?`fairways ${o.fir}/${o.fe}`:'',o.gt?`${o.gt} green${o.gt>1?'s':''} off the tee`:'',o.ge?`GIR ${o.gir}/${o.ge}`:'',o.se?`scrambling ${o.scr}/${o.se}`:'',o.sand?`${o.sand} bunker`:'',o.pen?`${o.pen} penalty`:'',o.drop?`${o.drop} drop${o.drop>1?'s':''}`:'',o.ob?`${o.ob} out of bounds`:''].filter(Boolean).join(' · ')}
 function mini(r){
   const p=r.pars||[];
   const row=(a,b,cls)=>{const x=a.slice(b,b+9);return x.map(v=>`<span class="${cls}">${esc(v??'')}</span>`).join('')+`<span class="${cls} t">${esc(sum(x))}</span>`};
@@ -338,7 +383,7 @@ function render(){
   const pc=(a,b)=>b?Math.round(a/b*100)+'%':'–',tot=k=>ss.reduce((a,o)=>a+o[k],0);
   $('agg').hidden=!ss.length;
   if(ss.length){const pr=ss.filter(o=>o.pk===18);
-    $('agg').innerHTML=[[pr.length?(pr.reduce((a,o)=>a+o.putts,0)/pr.length).toFixed(1):'–','Putts / round'],[pc(tot('fir'),tot('fe')),'Fairways hit'],[pc(tot('gir'),tot('ge')),'Greens in reg.'],[pc(tot('scr'),tot('se')),'Scrambling'],[(tot('pen')/ss.length).toFixed(1),'Penalties / round']].map(([b,t])=>`<div><b>${esc(b)}</b><span>${t}</span></div>`).join('')+`<div><b>${ss.length}</b><span>Hole-by-hole round${ss.length>1?'s':''} used</span></div>`}
+    $('agg').innerHTML=[[pr.length?(pr.reduce((a,o)=>a+o.putts,0)/pr.length).toFixed(1):'–','Putts / round'],[pc(tot('fir'),tot('fe')),'Fairways hit'],[pc(tot('gir'),tot('ge')),'Greens in reg.'],[pc(tot('scr'),tot('se')),'Scrambling'],[((tot('pen')+tot('ob'))/ss.length).toFixed(1),'Penalties / round']].map(([b,t])=>`<div><b>${esc(b)}</b><span>${t}</span></div>`).join('')+`<div><b>${ss.length}</b><span>Hole-by-hole round${ss.length>1?'s':''} used</span></div>`}
   $('rHint').hidden=!n;
   refresh();
 }
@@ -372,7 +417,7 @@ function show(n){
   if(n!=='home')searching(false);
   scr=n;if(n==='card'||n==='hole')at=n;
   SCR.forEach(s=>{$('s-'+s).hidden=s!==n});
-  clearWarn();$('err').textContent='';refresh();saveDraft();
+  clearWarn();arm(null);$('err').textContent='';refresh();saveDraft();
 }
 function go(n){show(n);if(location.hash.slice(1)!==scr)history.pushState(null,'','#'+scr)}
 function refresh(){({home:renderHome,card:formUI,hole:renderPlay,stats:draw})[scr]?.()}
@@ -495,40 +540,94 @@ function tally(){
 function renderPlay(){
   if(!play||!play.par||!holes||scr!=='hole')return;
   const p=play.par[cur],v=holes[cur];
+  if(armed&&armedOn!==cur)arm(null);
   $('hn').textContent='Hole '+(cur+1);
   $('hm').textContent=['Par '+p,play.yards?play.yards[cur]+' yds':'',play.si?'SI '+play.si[cur]:''].filter(Boolean).join(' · ');
   $('hs').textContent=v??p;$('hs').classList.toggle('na',v==null);
   $('prog').textContent=play.name+' · '+play.tee;
   $('prev').disabled=cur===0;$('next').textContent=cur===17?'Finish':'Next ›';
   const t=tally();
-  $('thru').textContent=v!=null&&v>maxOn(cur)?`Counts as ${maxOn(cur)} for your handicap`:t.n?`Gross ${t.g} · ${t.tp} to par · ${t.n} of 18`:`Max score for handicap on this hole: ${maxOn(cur)}`;
+  const over=v!=null&&v>maxOn(cur),d=parseInt(t.tp)||0;
+  $('tg').textContent='Gross '+(t.n?t.g:'–');
+  $('tp').textContent=t.n?t.tp.replace('-','−'):'–';
+  $('tp').setAttribute('aria-label',!t.n?'No running score yet':d?`${Math.abs(d)} ${d<0?'under':'over'} par for the round so far`:'Even par for the round so far');
+  $('tr').textContent=over?`Counts as ${maxOn(cur)} for handicap`:t.n?`${t.n} of 18`:`Max ${maxOn(cur)} for handicap`;
   renderStats();
   if(warnC&&warnC())clearWarn();
 }
+// Hit off the tee: one stroke besides the putts means the tee shot reached the green, more means the fairway.
+const teeGreen=(x,sc)=>x.f==='H'&&sc!=null&&x.p!=null&&sc-x.p===1;
 const isGir=(sc,pt,par)=>sc!=null&&pt!=null&&sc-pt<=par-2;
 function renderStats(){
   const x=stats[cur],par=play.par[cur],sc=holes[cur];
   const row=(k,l,sub='',w='')=>`<div class="r${w}"><span>${l}${sub}</span><div class="ctl"><button type="button" data-k="${k}" data-d="-1" aria-label="${l} one less">−</button><b>${k==='p'?(x.p??'–'):x[k]}</b><button type="button" data-k="${k}" data-d="1" aria-label="${l} one more">+</button></div></div>`;
-  $('stats').innerHTML=row('p','Putts',isGir(sc,x.p,par)?'<span class="gir">GIR</span>':'',' wide')+
-   (par>3?`<div class="r wide fw"><span>Drive</span><div class="ctl">${[['L','Left'],['H','Fairway'],['R','Right'],['S','Short']].map(([v,t])=>`<button type="button" data-f="${v}" aria-pressed="${x.f===v}">${t}</button>`).join('')}</div></div>`:'')+
-   row('sand','Bunker')+row('pen','Penalties')+row('drop','Drops');
+  $('stats').innerHTML=row('p','Putts',isGir(sc,x.p,par)?'<span class="gir">GIR</span>':'',' wide');
+  $('dpad').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',x.f===b.dataset.f));
+  $('hit').textContent=x.f==='H'&&sc!=null&&x.p!=null?(teeGreen(x,sc)?'Green':'Fairway'):'Hit';
+  renderPens();
 }
+$('dpad').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const x=stats[cur];
+  x.f=x.f===b.dataset.f?null:b.dataset.f;renderPlay();saveDraft();
+});
 $('stats').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const x=stats[cur];
-  if(b.dataset.f)x.f=x.f===b.dataset.f?null:b.dataset.f;
-  else{
-    const k=b.dataset.k,d=+b.dataset.d,nv=Math.max(0,(x[k]??0)+d);
-    if(d>0){
-      if(holes[cur]==null)holes[cur]=play.par[cur];
-      const sc=holes[cur],t={...x,[k]:nv};
-      const need=k==='drop'?nv:used(t)+1,h=cur;if(need>sc){warn(k==='drop'?`Only ${sc} strokes on this hole, so no more than ${sc} drops. Raise the score first.`:`Putts, bunker shots and penalties can't go past ${sc-1} with a score of ${sc} (the tee shot counts too). Raise the score to ${need} first.`,()=>cur!==h||holes[h]>=need);return}
-    }
-    x[k]=nv;
+  const k=b.dataset.k,d=+b.dataset.d,nv=Math.max(0,(x[k]??0)+d);
+  if(d>0&&!canLog(k,nv))return;
+  x[k]=nv;
+  renderPlay();saveDraft();
+});
+// Logged strokes can't exceed the hole's score. Says why when they would.
+function canLog(k,nv){
+  if(holes[cur]==null)holes[cur]=play.par[cur];
+  const sc=holes[cur],t={...stats[cur],[k]:nv};
+  const need=k==='drop'?nv:used(t)+1,h=cur;if(need>sc){warn(k==='drop'?`Only ${sc} strokes on this hole, so no more than ${sc} drops. Raise the score first.`:`Putts, bunker shots, penalties and out of bounds can't go past ${sc-1} with a score of ${sc} (the tee shot counts too). Raise the score to ${need} first.`,()=>cur!==h||holes[h]>=need);return false}
+  return true;
+}
+
+/* penalty icons: tap adds one, press and hold offers Clear */
+const PENS={pen:'Penalty',sand:'Bunker shot',drop:'Drop shot',ob:'Out of bounds'};
+let armed=null,armedOn=0,armT,holdT,holdXY=null,held=false;
+const tile=k=>$('pens').querySelector(`[data-t="${k}"]`);
+function renderPens(){
+  for(const k in PENS){
+    const n=+stats[cur][k]||0,t=tile(k),add=t.querySelector('.add'),clr=t.querySelector('.clr');
+    t.classList.toggle('on',n>0);t.querySelector('b').textContent=n||'';
+    add.setAttribute('aria-label',`${PENS[k]}, ${n}. Add one`);
+    clr.hidden=!n;clr.setAttribute('aria-label',`Clear ${PENS[k].toLowerCase()}, ${n}`);
+  }
+}
+function arm(k){
+  clearTimeout(armT);if(armed)tile(armed).classList.remove('armed');armed=k;armedOn=cur;
+  if(k){tile(k).classList.add('armed');armT=setTimeout(()=>arm(null),5000)}
+}
+const endHold=()=>{clearTimeout(holdT);holdXY=null};
+$('pens').addEventListener('pointerdown',e=>{
+  held=false;endHold();
+  const b=e.target.closest('.add');if(!b||e.button)return;
+  const k=b.parentNode.dataset.t;holdXY=[e.clientX,e.clientY];
+  holdT=setTimeout(()=>{if(!stats[cur][k])return;held=true;sx=null;arm(k)},500);
+});
+addEventListener('pointermove',e=>{if(holdXY&&Math.hypot(e.clientX-holdXY[0],e.clientY-holdXY[1])>10)endHold()});
+// Lifting the finger after a hold can still send a click, so ignore clicks until just after.
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{endHold();if(held)setTimeout(()=>held=false,350)}));
+document.addEventListener('pointerdown',e=>{if(armed&&!tile(armed).contains(e.target))arm(null)});
+$('pens').addEventListener('contextmenu',e=>e.preventDefault());
+$('pens').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||held)return;
+  const k=b.parentNode.dataset.t,x=stats[cur];
+  if(b.className==='clr'){
+    x[k]=0;arm(null);
+    if(document.activeElement===b)b.previousElementSibling.focus();
+    $('say').textContent=PENS[k]+' cleared';
+  }else{
+    const nv=(+x[k]||0)+1;if(!canLog(k,nv)){renderPlay();saveDraft();return}
+    x[k]=nv;$('say').textContent=PENS[k]+' '+nv;
   }
   renderPlay();saveDraft();
 });
 $('back').addEventListener('click',()=>go('card'));
-addEventListener('keydown',e=>{if(scr!=='hole')return;if(e.key==='Escape')$('back').click();else if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
+addEventListener('keydown',e=>{if(scr!=='hole')return;if(e.key==='Escape')armed?arm(null):$('back').click();else if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
 let sx=null,sy=0,tapAt=0;
 // If the phone stalls, a tap can still be waiting when a swipe arrives. Skip that swipe, so the tap can't score the wrong hole.
 $('s-hole').addEventListener('touchend',e=>{if(e.target.closest('button'))tapAt=performance.now()},{passive:true});
@@ -539,11 +638,11 @@ let warnC=null;
 function warn(m,ok){warnC=ok;$('wmsg').textContent=m;$('warn').hidden=false}
 function clearWarn(){warnC=null;$('warn').hidden=true}
 $('wx').addEventListener('click',clearWarn);
-const used=x=>(+x.p||0)+(+x.sand||0)+(+x.pen||0);
+const used=x=>(+x.p||0)+(+x.sand||0)+(+x.pen||0)+(+x.ob||0);
 const minScore=x=>Math.max(1,used(x)+1,+x.drop||0);
 function setH(v){
   const lo=minScore(stats[cur]);v=Math.min(15,v);
-  if(v<lo){const h=cur;warn(`This hole already has ${used(stats[cur])} putts, bunker shots and penalties${stats[cur].drop?` and ${stats[cur].drop} drops`:''}, so the score can't be below ${lo}. Lower those first.`,()=>cur!==h||minScore(stats[h])<=v);renderPlay();return false}
+  if(v<lo){const h=cur;warn(`This hole already has ${used(stats[cur])} putts, bunker shots, penalties and out of bounds${stats[cur].drop?`, plus ${stats[cur].drop} drops`:''}, so the score can't be below ${lo}. Lower those first.`,()=>cur!==h||minScore(stats[h])<=v);renderPlay();return false}
   holes[cur]=v;renderPlay();saveDraft();return true;
 }
 $('minus').addEventListener('click',()=>setH((holes[cur]??play.par[cur])-1));
@@ -593,7 +692,7 @@ $('f').addEventListener('submit',async e=>{
     const m=holes.findIndex(h=>h==null);
     if(m>=0){$('err').textContent=`Hole ${m+1} has no score yet.`;cur=m;formUI();return}
     const bad=holes.findIndex((h,i)=>h<minScore(stats[i]));
-    if(bad>=0){$('err').textContent=`Hole ${bad+1}: putts, bunker shots and penalties add up to more than the score allows. Tap it to fix it.`;cur=bad;formUI();return}
+    if(bad>=0){$('err').textContent=`Hole ${bad+1}: putts, bunker shots, penalties and out of bounds add up to more than the score allows. Tap it to fix it.`;cur=bad;formUI();return}
     Object.assign(r,{courseId:play.courseId,course:play.name,tee:play.tee,rating:play.rating,slope:play.slope,holes:[...holes],pars:[...play.par],stats:stats.map(x=>({...x})),gross:sum(holes),score:sum(holes.map((h,i)=>Math.min(h,maxOn(i))))});
   }else if(play){
     Object.assign(r,{courseId:play.courseId,course:play.name,tee:play.tee,rating:play.rating,slope:play.slope,score:+$('score').value});
